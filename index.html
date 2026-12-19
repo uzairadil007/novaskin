@@ -212,6 +212,17 @@ s{text-decoration-thickness:1px}
 .tile .view{position:absolute;left:50%;bottom:16px;transform:translate(-50%,8px);padding:9px 14px 8px;background:var(--porcelain);border-radius:var(--r);font:500 12.5px/1 var(--sans);letter-spacing:.03em;white-space:nowrap;opacity:0;transition:opacity .25s ease,transform .25s ease}
 .tile:hover .view{opacity:1;transform:translate(-50%,0)}
 .tag{position:absolute;top:16px;left:16px;padding:7px 10px 6px;border:1px solid var(--gold);border-radius:var(--r);background:var(--porcelain);font:500 10.5px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--bronze)}
+.tag.sale{background:var(--green);border-color:var(--green);color:var(--on-green)}
+.tag.second{top:50px}
+.was{margin-right:9px;font-weight:400;color:var(--ink-mute);text-decoration:line-through;text-decoration-thickness:1px}
+.price .was,.sheet-price .was,.line-meta .was{font-size:.86em}
+.line-meta .was{margin-left:6px}
+.gift{display:inline-block;padding:6px 10px 5px;border:1px solid var(--gold);border-radius:var(--r);font:500 11.5px/1.2 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--bronze)}
+.freepick{margin-top:12px}
+.freepick label{display:block;margin-bottom:6px;font:500 11.5px/1.2 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--bronze)}
+.freepick select{width:100%;min-height:44px;padding:0 12px;border:1px solid var(--line-strong);border-radius:var(--r);background:var(--porcelain);font:400 14px/1.2 var(--sans);color:var(--ink)}
+.freepick select:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.gift-row dd{color:var(--bronze)}
 .card-body{flex:1;display:flex;flex-direction:column;padding-top:20px}
 .card-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
 .size{font-size:13px;color:var(--ink-mute)}
@@ -951,7 +962,7 @@ textarea.input{min-height:84px;resize:vertical}
         <ul class="grid" id="grid"></ul>
         <p class="grid-note rv">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a1.4 1.4 0 0 1-2 0L3 12.2V3h9.2l8.4 8.4a1.4 1.4 0 0 1 0 2z"/><circle cx="7.6" cy="7.6" r="1.2"/></svg>
-          <span>Buy two of the same product and save <span data-bind="two">7%</span>. Three or more, <span data-bind="three">15%</span>. Applied automatically in your bag.</span>
+          <span>New Year Sale: every product 50% off, and a free product of your choice with every bundle. Applied automatically in your bag.</span>
         </p>
       </div>
     </section>
@@ -962,7 +973,7 @@ textarea.input{min-height:84px;resize:vertical}
         <header class="section-head narrow rv">
           <div>
             <h2 id="bundles-title">Routines, bundled</h2>
-            <p class="sub" data-bind="bundleLine">Three complete routines, priced better than buying each piece.</p>
+            <p class="sub" data-bind="bundleLine">Three complete routines, each with a free product of your choice.</p>
           </div>
         </header>
         <ul class="bundle-grid" id="bundleGrid"></ul>
@@ -1181,6 +1192,15 @@ const STORE = {
   referralRate: 0.10,                           // referral code → 10% off the order
   maxQtyPerLine: 20,
 
+  /* ── NEW YEAR SALE ───────────────────────────────────────────────────────
+     Every single product has a regular price ("was:") and a sale price ("price:"), shown crossed out
+     next to each other. While the sale runs, sale products do not take the multi-buy saving or a referral
+     code. Every bundle comes with one free product of the customer's choice (default below).
+     To end the sale: delete the 'sale' and 'freeGift' lines below, set each product's "price" to the
+     amount you want, and delete its "was". */
+  sale: { name: 'New Year Sale', percent: 50 },
+  freeGift: { text: 'Free product of your choice', default: 'p7' },
+
   payment: {
     walletLabel: 'Easypaisa / JazzCash',
     walletNumber: '0305-5199645',
@@ -1200,7 +1220,7 @@ const STORE = {
    To change a price, edit the number after "price:". Shown in this order. */
 const PRODUCTS = [
   {
-    id: 'p1', name: 'Brightening Face Wash', step: 'Cleanse', size: '100 ml', price: 1200,
+    id: 'p1', name: 'Brightening Face Wash', step: 'Cleanse', size: '100 ml', price: 850, was: 1700,
     image: { w: 533, h: 720 },
     short: 'A hydrating cleanser with glutathione, niacinamide and aloe vera for brighter-looking skin.',
     long: 'A hydrating daily face wash that clears away excess oil and the day\'s build-up. Glutathione, kojic acid, niacinamide and licorice extract are included to help skin look brighter and more even with regular use, and aloe vera helps it feel comfortable after rinsing. It is a rinse-off cleanser, so treat it as the first step of your routine and follow with sunscreen in the morning.',
@@ -1227,7 +1247,7 @@ const PRODUCTS = [
     ],
   },
   {
-    id: 'p6', name: 'Acne Removal Face Wash', step: 'Cleanse', size: '100 ml', price: 1200,
+    id: 'p6', name: 'Acne Removal Face Wash', step: 'Cleanse', size: '100 ml', price: 850, was: 1700,
     image: { w: 563, h: 720 },
     short: 'A salicylic acid cleanser for oily, blemish-prone skin that helps keep pores clear.',
     long: 'A daily cleanser for oily and blemish-prone skin. Salicylic acid helps unclog pores and lift away dead skin cells, while niacinamide, azelaic acid, licorice extract and aloe vera help skin look more even and feel comfortable after washing. It is a cosmetic cleanser, not an acne medicine: for persistent or severe acne, please see a dermatologist.',
@@ -1254,7 +1274,7 @@ const PRODUCTS = [
     ],
   },
   {
-    id: 'p5', name: 'Vitamin-C Whitening Serum', step: 'Treat', size: '30 ml', price: 2500,
+    id: 'p5', name: 'Vitamin-C Whitening Serum', step: 'Treat', size: '30 ml', price: 1500, was: 3000,
     image: { w: 634, h: 720 },
     short: 'Vitamin C, alpha arbutin and hyaluronic acid to help dull skin look brighter and more even.',
     long: 'A daily serum made with a vitamin C derivative (3-O-ethyl ascorbic acid), alpha arbutin, L-glutathione, niacinamide and licorice extract to help dull skin look brighter and more even in tone. Hyaluronic acid adds hydration, which helps soften the look of fine lines. Use it under moisturiser, and always with sunscreen in the morning.',
@@ -1280,7 +1300,7 @@ const PRODUCTS = [
     ],
   },
   {
-    id: 'p2', name: 'Anti-Acne Serum', step: 'Treat', size: '30 ml', price: 2800,
+    id: 'p2', name: 'Anti-Acne Serum', step: 'Treat', size: '30 ml', price: 1650, was: 3300,
     image: { w: 653, h: 720 },
     short: 'A lightweight serum with salicylic and azelaic acid for oily, blemish-prone skin.',
     long: 'A lightweight serum for oily, blemish-prone skin. Salicylic acid and azelaic acid help unclog pores and smooth away dead skin, niacinamide helps skin look less oily, and sodium hyaluronate and glycerin add hydration alongside the exfoliating acids. It is a cosmetic serum, not an acne medicine: for persistent or severe acne, or for scarring, please see a dermatologist.',
@@ -1308,7 +1328,7 @@ const PRODUCTS = [
     ],
   },
   {
-    id: 'p8', name: 'Whitening Cream', step: 'Moisturise', size: '50 g', price: 2500,
+    id: 'p8', name: 'Whitening Cream', step: 'Moisturise', size: '50 g', price: 1500, was: 3000,
     image: { w: 980, h: 599 },
     short: 'A moisturising cream with kojic acid, vitamin C and glutathione for a more even-looking tone.',
     long: 'A daily moisturising cream with kojic acid, vitamin C and glutathione, the combination named on the jar, plus alpha arbutin, licorice extract and niacinamide to help reduce the look of dark spots and uneven tone. Sodium hyaluronate helps keep skin hydrated and smooth. Results vary from person to person; use sunscreen every morning alongside it.',
@@ -1335,7 +1355,7 @@ const PRODUCTS = [
     ],
   },
   {
-    id: 'p7', name: 'Sun Block SPF 60', step: 'Protect', size: '50 g', price: 1000, bestseller: true,
+    id: 'p7', name: 'Sun Block SPF 60', step: 'Protect', size: '50 g', price: 750, was: 1500, bestseller: true,
     image: { w: 560, h: 720 },
     short: 'Broad-spectrum SPF 60 sunscreen with zinc. Light, non-greasy and paraben-free.',
     long: 'A daily sunscreen with broad-spectrum SPF 60 protection against UVA and UVB rays, made with the mineral filters zinc oxide and titanium dioxide. The pack describes it as light, non-greasy, paraben-free, dermatologically tested and suitable for all skin types. Aloe vera, sodium hyaluronate and glycerin help skin feel hydrated while you wear it.',
@@ -1474,7 +1494,7 @@ const FAQ = [
   { q: 'What happens after I order?',
     a: 'You\'ll see your order number on screen, and we phone you to confirm the details before your order ships. Please enter a number you\'ll answer.' },
   { q: 'How do the discounts work?',
-    a: 'Buy two of the same product and that item is {two} off; three or more, {three} off. Bundles are already priced lower than buying each piece. A partner\'s referral code takes a further {ref} off. Everything is applied automatically in your bag.' },
+    a: 'During the New Year Sale every single product is 50% off its regular price, and every bundle comes with one free product of your choice. Sale products are not combined with the multi-buy saving or referral codes. Bundles: buy two of the same bundle and it is {two} off; three or more, {three} off, and a partner\'s referral code takes {ref} off. Everything is applied automatically in your bag.' },
   { q: 'Which products go together?',
     a: 'Cleanse, treat, then moisturise or protect. The Routine section shows a morning and evening order for each goal, and every bundle is a complete routine.' },
   { q: 'Is it suitable for sensitive skin, or during pregnancy?',
@@ -1537,6 +1557,14 @@ function createPricing(STORE, PRODUCTS, BUNDLES, REFERRAL_CODES) {
     return c && Object.prototype.hasOwnProperty.call(REFERRAL_CODES, c) ? c : '';
   }
 
+  /* The free product on a bundle line: the customer's pick if it is a real product, otherwise the default. */
+  function freePick(pid) {
+    if (!STORE.freeGift) return '';
+    if (typeof pid === 'string' && productById[pid]) return pid;
+    var d = STORE.freeGift.default;
+    return d && productById[d] ? d : PRODUCTS[0].id;
+  }
+
   /* Keep only known ids, whole quantities between 1 and the maximum, one line per id. */
   function sanitiseLines(lines) {
     var out = [], seen = Object.create(null);
@@ -1547,6 +1575,7 @@ function createPricing(STORE, PRODUCTS, BUNDLES, REFERRAL_CODES) {
       qty = Math.min(qty, STORE.maxQtyPerLine);
       if (seen[l.id]) { seen[l.id].qty = Math.min(seen[l.id].qty + qty, STORE.maxQtyPerLine); return; }
       seen[l.id] = { id: l.id, qty: qty };
+      if (item(l.id).kind === 'bundle') seen[l.id].free = freePick(l.free);
       out.push(seen[l.id]);
     });
     return out;
@@ -1557,24 +1586,28 @@ function createPricing(STORE, PRODUCTS, BUNDLES, REFERRAL_CODES) {
     opts = opts || {};
     var pay = opts.pay === 'advance' ? 'advance' : 'cod';
     var refCode = normaliseRef(opts.refCode);
-    var subtotal = 0, multiBuy = 0, bundleSaving = 0, count = 0;
+    var subtotal = 0, multiBuy = 0, bundleSaving = 0, count = 0, saleGross = 0, saleSaving = 0;
 
     var priced = sanitiseLines(lines).map(function (l) {
       var it = item(l.id);
       var unit = it.ref.price;
       var gross = unit * l.qty;
-      var rate = multiBuyRate(l.qty);
+      var onSale = it.kind === 'product' && it.ref.was > it.ref.price;
+      var rate = onSale ? 0 : multiBuyRate(l.qty);       /* sale products do not take the multi-buy saving */
       var discount = Math.round(gross * rate);
+      if (onSale) { saleGross += gross; saleSaving += (it.ref.was - unit) * l.qty; }
+      var free = it.kind === 'bundle' ? freePick(l.free) : '';
       subtotal += gross;
       multiBuy += discount;
       count += l.qty;
       if (it.kind === 'bundle') bundleSaving += (bundleSeparately(it.ref) - unit) * l.qty;
       return { id: l.id, kind: it.kind, name: it.ref.name, qty: l.qty, unit: unit, gross: gross,
-               rate: rate, discount: discount, net: gross - discount };
+               rate: rate, discount: discount, net: gross - discount,
+               onSale: onSale, was: onSale ? it.ref.was : 0, free: free, freeName: free ? productById[free].name : '' };
     });
 
     var afterMultiBuy = subtotal - multiBuy;
-    var referral = refCode ? Math.round(afterMultiBuy * STORE.referralRate) : 0;
+    var referral = refCode ? Math.round((afterMultiBuy - saleGross) * STORE.referralRate) : 0;   /* sale products are left out */
     var goods = afterMultiBuy - referral;
 
     var freeOver = STORE.delivery.freeOver;
@@ -1592,7 +1625,7 @@ function createPricing(STORE, PRODUCTS, BUNDLES, REFERRAL_CODES) {
       referral: referral, goods: goods,
       delivery: delivery, deliveryReason: deliveryReason,
       total: goods + delivery,
-      bundleSaving: bundleSaving, saved: multiBuy + referral + bundleSaving,
+      bundleSaving: bundleSaving, saleSaving: saleSaving, saved: multiBuy + referral + bundleSaving,
       toFreeDelivery: toFreeDelivery
     };
   }
@@ -1608,13 +1641,13 @@ function createPricing(STORE, PRODUCTS, BUNDLES, REFERRAL_CODES) {
 
     function without(ids, k) {
       return bag.map(function (l) {
-        return ids.indexOf(l.id) >= 0 ? { id: l.id, qty: l.qty - k } : { id: l.id, qty: l.qty };
+        return ids.indexOf(l.id) >= 0 ? { id: l.id, qty: l.qty - k, free: l.free } : { id: l.id, qty: l.qty, free: l.free };
       }).filter(function (l) { return l.qty > 0; });
     }
     function plusBundle(list, bid, k) {
       var found = false;
       var next = list.map(function (l) {
-        if (l.id === bid) { found = true; return { id: l.id, qty: l.qty + k }; }
+        if (l.id === bid) { found = true; return { id: l.id, qty: l.qty + k, free: l.free }; }
         return l;
       });
       if (!found) next.push({ id: bid, qty: k });
@@ -1751,6 +1784,8 @@ function createPricing(STORE, PRODUCTS, BUNDLES, REFERRAL_CODES) {
     PRODUCTS.forEach(function (p) {
       p.name = String(p.name);
       p.price = money(p.price, 'the price of ' + p.name);
+      p.was = present(p.was) ? money(p.was, 'the regular price of ' + p.name) : 0;
+      if (!(p.was > p.price)) p.was = 0;                      /* a regular price only counts if it is higher than the price */
       p.step = text(p.step); p.size = text(p.size); p.short = text(p.short); p.long = text(p.long);
       p.ingredients = list(p.ingredients).filter(function (x) { return Array.isArray(x) && present(x[0]); }).map(function (x) { return [String(x[0]), text(x[1])]; });
       p.howToUse = list(p.howToUse).map(text); p.precautions = list(p.precautions).map(text);
@@ -2258,17 +2293,27 @@ function createPricing(STORE, PRODUCTS, BUNDLES, REFERRAL_CODES) {
     if (it.kind === 'bundle') return '<div class="thumb trio">' + it.ref.items.map(function (pid) { return img(pid, ''); }).join('') + '</div>';
     return '<div class="thumb">' + img(id, '') + '</div>';
   }
+  /* the free product that comes with a bundle: the customer picks it in the bag */
+  function freePickHTML(l) {
+    if (!l.free) return '';
+    var id = 'free-' + l.id;
+    return '<div class="freepick"><label for="' + id + '">' + esc(STORE.freeGift.text) + (l.qty > 1 ? ' (× ' + l.qty + ')' : '') + '</label>' +
+      '<select id="' + id + '" data-t="free-pick" data-id="' + l.id + '">' + PRODUCTS.map(function (p) {
+        return '<option value="' + p.id + '"' + (p.id === l.free ? ' selected' : '') + '>' + esc(p.name) + ' · ' + esc(p.size) + '</option>';
+      }).join('') + '</select></div>';
+  }
   function lineHTML(l, fresh) {
     var it = Pricing.item(l.id), bundle = it.kind === 'bundle';
     var meta = bundle ? 'Bundle of ' + it.ref.items.length : it.ref.step + ' · ' + it.ref.size;
     var note = l.rate > 0 ? '<p class="multi" data-t="line-note">' + pct(l.rate) + ' multi-buy saving · −' + fmt(l.discount) + '</p>' : '';
     var atMax = l.qty >= STORE.maxQtyPerLine;
+    var was = l.onSale ? ' <s class="was num"><span class="vh">Regular price </span>' + fmt(l.was) + '</s>' : '';
     /* the line shows quantity × price; savings are taken off once, in the summary below */
     return '<li class="line' + (fresh ? ' is-new' : '') + '" data-t="bag-line" data-id="' + l.id + '">' + thumbHTML(l.id) +
       '<div><div class="line-row"><span class="label">' + (bundle ? 'Bundle' : esc(it.ref.step)) + '</span>' +
       '<span class="price num" data-t="line-total">' + fmt(l.gross) + '</span></div>' +
       '<h3>' + esc(l.name) + '</h3>' +
-      '<p class="line-meta"><span class="size">' + esc(meta) + ' · ' + fmt(l.unit) + ' each</span></p>' +
+      '<p class="line-meta"><span class="size">' + esc(meta) + ' · ' + fmt(l.unit) + ' each' + was + '</span></p>' + freePickHTML(l) +
       '<div class="line-ctrl"><div class="stepper">' +
       '<button type="button" data-t="qty-dec" aria-label="' + (l.qty === 1 ? 'Remove ' : 'Decrease quantity of ') + esc(l.name) + '">' + I.minus + '</button>' +
       '<span class="q"><span class="vh">Quantity </span><span data-t="qty">' + l.qty + '</span></span>' +
@@ -2334,7 +2379,7 @@ function createPricing(STORE, PRODUCTS, BUNDLES, REFERRAL_CODES) {
     var priced = Object.create(null);
     pr.lines.forEach(function (l) { priced[l.id] = l; });
     var rows = seq.map(function (id) { return priced[id] ? lineHTML(priced[id], id === freshId) : undoHTML(id); });
-    var single = pr.lines.some(function (l) { return l.qty === 1; });
+    var single = pr.lines.some(function (l) { return l.qty === 1 && !l.onSale; });
     var note = pr.deliveryReason === 'fee' && advanceFree ? 'Delivery is free when you pay in advance.' : 'Cash on delivery or advance payment.';
     /* the suggestion sits under the lines: when it comes and goes, no quantity button moves */
     stepBag.innerHTML = '<div class="step-scroll">' + meterHTML() +
@@ -2564,7 +2609,8 @@ function createPricing(STORE, PRODUCTS, BUNDLES, REFERRAL_CODES) {
     $('#coFailed').hidden = !state.failed;
   }
   function receiptLine(l) {
-    return '<div><dt>' + esc(l.name) + ' × ' + l.qty + '</dt><dd class="num">' + fmt(l.gross) + '</dd></div>';
+    return '<div><dt>' + esc(l.name) + ' × ' + l.qty + '</dt><dd class="num">' + fmt(l.gross) + '</dd></div>' +
+      (l.free ? '<div class="gift-row"><dt>Free: ' + esc(l.freeName) + ' × ' + l.qty + '</dt><dd class="num">Free</dd></div>' : '');
   }
   var draftTimer, draftDirty = false;
   function flushDraft() {
@@ -2631,7 +2677,7 @@ function createPricing(STORE, PRODUCTS, BUNDLES, REFERRAL_CODES) {
     if (!state.pendingId) state.pendingId = newOrderId();
     return {
       id: state.pendingId, at: new Date().toISOString(), channel: channel, test: !isLive(),
-      pr: pr, lines: state.bag.map(function (l) { return { id: l.id, qty: l.qty }; }),
+      pr: pr, lines: state.bag.map(function (l) { return { id: l.id, qty: l.qty, free: l.free }; }),
       pay: state.co.pay, txn: state.co.pay === 'advance' ? state.co.txn.trim() : '',
       customer: { name: state.co.name.trim(), phone: ph.display, address: state.co.address.trim(), city: state.co.city.trim(), notes: state.co.notes.trim() }
     };
@@ -2644,7 +2690,9 @@ function createPricing(STORE, PRODUCTS, BUNDLES, REFERRAL_CODES) {
   function payLabel(o) { return o.pay === 'advance' ? 'Paid in advance' + (o.pr.deliveryReason === 'advance' ? ' (free delivery)' : '') : 'Cash on delivery'; }
   /* one order line as plain text, for the email and the WhatsApp message */
   function lineText(l, times) {
-    return l.name + ' ' + times + l.qty + ' — ' + plain(l.gross) + (l.rate ? ' (' + pct(l.rate) + ' multi-buy saving: -' + plain(l.discount) + ')' : '');
+    return l.name + ' ' + times + l.qty + ' — ' + plain(l.gross) + (l.onSale ? ' (' + (STORE.sale ? STORE.sale.name : 'sale') + ', regular price ' + plain(l.was) + ')' : '') +
+      (l.rate ? ' (' + pct(l.rate) + ' multi-buy saving: -' + plain(l.discount) + ')' : '') +
+      (l.free ? '\n   + FREE: ' + l.freeName + ' ' + times + l.qty : '');
   }
   function orderPayload(o) {
     var pr = o.pr;
@@ -2887,7 +2935,18 @@ function createPricing(STORE, PRODUCTS, BUNDLES, REFERRAL_CODES) {
   });
   drawer.addEventListener('change', function (e) {
     var el = e.target;
-    if (el.name === 'pay') {
+    if (el.getAttribute('data-t') === 'free-pick') {
+      var fl = lineOf(el.getAttribute('data-id'));
+      if (fl && productById[el.value]) {
+        fl.free = el.value;
+        state.pendingId = '';
+        saveBag();
+        renderDrawer();
+        var again = $('[data-t="free-pick"][data-id="' + fl.id + '"]', stepBag);
+        if (again) { try { again.focus({ preventScroll: true }); } catch (err) { again.focus(); } }
+        announce('Free product: ' + productById[el.value].name + '.');
+      }
+    } else if (el.name === 'pay') {
       state.co.pay = el.value === 'advance' ? 'advance' : 'cod';
       state.pendingId = '';
       saveDraft();
@@ -2951,7 +3010,7 @@ function createPricing(STORE, PRODUCTS, BUNDLES, REFERRAL_CODES) {
       '<div class="sheet-main"><button class="icon-btn sheet-close" type="button" data-t="sheet-close" aria-label="Close">' + I.close + '</button>' +
       '<div class="sheet-scroll"><p class="sheet-top"><span class="label">' + esc(p.step) + (p.bestseller ? ' · Bestseller' : '') + '</span><span class="size">' + esc(p.size) + '</span></p>' +
       '<h2 id="sheetName" data-t="sheet-name">' + esc(p.name) + '</h2>' +
-      '<p class="sheet-price num" data-t="sheet-price">' + fmt(p.price) + '</p>' +
+      '<p class="sheet-price num" data-t="sheet-price">' + wasHTML(p) + fmt(p.price) + '</p>' +
       '<p class="sheet-long">' + esc(p.long) + '</p>' +
       '<div class="acc">' +
       detailsHTML('Key ingredients', '<dl>' + p.ingredients.map(function (x) { return '<div><dt>' + esc(x[0]) + '</dt><dd>' + esc(x[1]) + '</dd></div>'; }).join('') + '</dl>', true) +
@@ -2987,6 +3046,7 @@ function createPricing(STORE, PRODUCTS, BUNDLES, REFERRAL_CODES) {
     add.innerHTML = room <= 0 ? 'Maximum in your bag' : '<span>' + (inBag ? 'Add ' + qty + ' more' : 'Add to bag') + ' <span class="nb">· ' + esc(fmt(cost)) + '</span></span>';
     var note;
     if (after.rate > 0) note = (inBag ? 'You\'ll have ' + total + ' in your bag · ' : qty + ' × ' + fmt(p.price) + ' · ') + pct(after.rate) + ' multi-buy saving';
+    else if (p.was) note = (STORE.sale ? STORE.sale.name : 'Sale') + ' — the multi-buy saving and referral codes do not apply to sale products.';
     else note = 'Buy 2 and save ' + pct(STORE.multiBuy.two) + ', or 3 and save ' + pct(STORE.multiBuy.threeOrMore) + '.';
     $('#sheetSaving').textContent = note;
   }
@@ -3017,8 +3077,10 @@ function createPricing(STORE, PRODUCTS, BUNDLES, REFERRAL_CODES) {
   /* ───────────── page sections ───────────── */
   function renderAnnounce() {
     var msgs = [];
+    if (STORE.sale) msgs.push(esc(STORE.sale.name) + ' — ' + STORE.sale.percent + '% off every product');
+    if (STORE.freeGift) msgs.push(esc(STORE.freeGift.text) + ' with every bundle');
     if (hasThreshold) msgs.push('Free delivery on orders of ' + fmt(STORE.delivery.freeOver) + ' or more');
-    msgs.push('Buy 2 of the same product, save ' + pct(STORE.multiBuy.two) + ' — 3 or more, save ' + pct(STORE.multiBuy.threeOrMore));
+    if (!STORE.sale) msgs.push('Buy 2 of the same product, save ' + pct(STORE.multiBuy.two) + ' — 3 or more, save ' + pct(STORE.multiBuy.threeOrMore));
     msgs.push(advanceFree ? 'Cash on delivery, or pay in advance for free delivery' : 'Cash on delivery across Pakistan');
     /* all messages are in the page; wide screens show them side by side, narrow ones the first */
     $('#announce').innerHTML = msgs.map(function (m) { return '<li>' + m + '</li>'; }).join('');
@@ -3078,18 +3140,21 @@ function createPricing(STORE, PRODUCTS, BUNDLES, REFERRAL_CODES) {
     $('#grid').innerHTML = PRODUCTS.map(function (p, i) {
       return '<li class="card rv" data-t="product-card" data-id="' + p.id + '" data-step="' + esc(p.step) + '" style="transition-delay:' + (i % 3) * 70 + 'ms">' +
         '<div class="tile" data-open="' + p.id + '">' + img(p.id, '') + '<span class="idx" aria-hidden="true">' + pad(i + 1) + '</span>' +
-        (p.bestseller ? '<span class="tag">Bestseller</span>' : '') + '<span class="view" aria-hidden="true">View details</span></div>' +
+        (p.was ? '<span class="tag sale">' + esc(STORE.sale ? STORE.sale.percent + '% off' : 'Sale') + '</span>' : '') +
+        (p.bestseller ? '<span class="tag' + (p.was ? ' second' : '') + '">Bestseller</span>' : '') + '<span class="view" aria-hidden="true">View details</span></div>' +
         '<div class="card-body"><p class="card-top"><span class="label">' + esc(p.step) + '</span><span class="size">' + esc(p.size) + '</span></p>' +
         '<h3><button type="button" data-t="card-open" data-open="' + p.id + '" aria-haspopup="dialog">' + esc(p.name) + '</button></h3>' +
         '<p class="desc">' + esc(p.short) + '</p>' +
-        '<div class="card-foot"><span class="price num" data-t="card-price">' + fmt(p.price) + '</span>' +
+        '<div class="card-foot"><span class="price num" data-t="card-price">' + wasHTML(p) + fmt(p.price) + '</span>' +
         '<button class="add" type="button" data-t="card-add" data-add="' + p.id + '" aria-label="Add to bag: ' + esc(p.name) + '">' + I.plus + 'Add to bag</button></div></div></li>';
     }).join('');
   }
+  function wasHTML(p) { return p.was ? '<s class="was"><span class="vh">Regular price </span>' + fmt(p.was) + '</s>' : ''; }
   function priceBlock(b) {
     var sep = Pricing.bundleSeparately(b), save = sep - b.price;
     return '<p class="bundle-price"><span class="now num" data-t="bundle-price">' + fmt(b.price) + '</span>' +
-      (save > 0 ? '<s class="num" data-t="bundle-was"><span class="vh">Separately </span>' + fmt(sep) + '</s><span class="save" data-t="bundle-save">Save ' + fmt(save) + '</span>' : '') + '</p>';
+      (save > 0 ? '<s class="num" data-t="bundle-was"><span class="vh">Separately </span>' + fmt(sep) + '</s><span class="save" data-t="bundle-save">Save ' + fmt(save) + '</span>' : '') +
+      (STORE.freeGift ? '<span class="gift" data-t="bundle-gift">+ ' + esc(STORE.freeGift.text) + '</span>' : '') + '</p>';
   }
   /* Packshots share one row at one scale whatever the card width: each takes a share of the row
      in proportion to its own shape, so nothing is cropped and nothing shrinks out of step. */
@@ -3191,7 +3256,7 @@ function createPricing(STORE, PRODUCTS, BUNDLES, REFERRAL_CODES) {
       two: pct(STORE.multiBuy.two), three: pct(STORE.multiBuy.threeOrMore), ref: pct(STORE.referralRate),
       year: String(new Date().getFullYear()),
       productCount: word(PRODUCTS.length), productCountLower: word(PRODUCTS.length).toLowerCase(),
-      bundleLine: (BUNDLES.length === 1 ? 'One complete routine' : word(BUNDLES.length) + ' complete routines') + ', priced better than buying each piece.',
+      bundleLine: (BUNDLES.length === 1 ? 'One complete routine' : word(BUNDLES.length) + ' complete routines') + (STORE.freeGift ? ', each with a free product of your choice.' : ', priced better than buying each piece.'),
       freeDeliveryLine: hasThreshold ? 'Free delivery over ' + fmt(STORE.delivery.freeOver) : advanceFree ? 'Free delivery when you pay in advance' : 'Delivery across Pakistan'
     };
     $$('[data-bind]').forEach(function (el) { var k = el.getAttribute('data-bind'); if (values[k] != null) el.textContent = values[k]; });
@@ -3404,7 +3469,7 @@ function createPricing(STORE, PRODUCTS, BUNDLES, REFERRAL_CODES) {
     config: { STORE: STORE, PRODUCTS: PRODUCTS, BUNDLES: BUNDLES, REFERRAL_CODES: REFERRAL_CODES },
     price: function (lines, opts) { return Pricing.price(lines, opts); },
     suggestBundle: function (lines, opts) { return Pricing.suggestBundle(lines, opts); },
-    getBag: function () { return state.bag.map(function (l) { return { id: l.id, qty: l.qty }; }); },
+    getBag: function () { return state.bag.map(function (l) { return l.free ? { id: l.id, qty: l.qty, free: l.free } : { id: l.id, qty: l.qty }; }); },
     setBag: function (lines) { setBag(lines); },
     clearBag: function () { setBag([]); },
     open: function (what, id) { if (what === 'product') openProduct(id); else if (what === 'bag') { if (overlay.cur !== 'bag') resetBagScroll(); renderDrawer(); openOverlay('bag'); } else if (what === 'menu') openOverlay('menu'); },
