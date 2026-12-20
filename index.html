@@ -742,6 +742,8 @@ textarea.input{min-height:84px;resize:vertical}
 }
 
 /* ───────────────────────── Refinements ───────────────────────── */
+.foot-base .credit{color:var(--on-green);text-decoration:underline;text-decoration-color:rgba(216,188,120,.6);text-underline-offset:4px}
+.foot-base .credit:hover{text-decoration-color:currentColor}
 .foot-base::before{content:"";position:absolute;top:0;left:var(--edge);right:var(--edge);border-top:1px solid rgba(243,238,226,.16)}
 
 /* Bundle cards: titles, shelves, lists and prices line up across the row */
@@ -1125,7 +1127,7 @@ textarea.input{min-height:84px;resize:vertical}
     </div>
     <div class="wrap foot-base">
       <span>© <span data-bind="year">2026</span> Nova Skin · Made in Islamabad, Pakistan</span>
-      <span>Cosmetic products for external use. Not intended to diagnose, treat or prevent any medical condition.</span>
+      <span>Made by <a class="credit" href="https://www.jugaar.media" target="_blank" rel="noopener">jugaar.media</a></span>
     </div>
   </footer>
 </div>
