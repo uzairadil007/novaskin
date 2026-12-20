@@ -124,9 +124,16 @@ s{text-decoration-thickness:1px}
 
 /* ───────────────────────── Announcement ───────────────────────── */
 .announce{background:var(--green);color:var(--on-green);font:400 12.5px/1.35 var(--sans);letter-spacing:.04em;text-align:center}
+.announce{overflow:hidden}
 .announce ul{position:relative;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 36px;min-height:40px;padding:6px var(--edge)}
 .announce li{position:relative;padding:3px 0}
 .announce li + li::before{content:"";position:absolute;left:-20px;top:50%;width:3px;height:3px;margin-top:-1.5px;border-radius:50%;background:var(--gold-light)}
+/* continuous ticker: the messages run right to left in a seamless loop and pause under the pointer or keyboard focus */
+.announce ul.is-marquee{flex-wrap:nowrap;justify-content:flex-start;gap:0;width:max-content;padding:0;min-height:40px;white-space:nowrap;will-change:transform;animation:ticker var(--ticker-dur,60s) linear infinite}
+.announce ul.is-marquee li{flex:none;padding:10px 0 10px 64px;white-space:nowrap}
+.announce ul.is-marquee li::before,.announce ul.is-marquee li + li::before{left:30px;width:4px;height:4px;margin-top:-2px}
+.announce:hover ul.is-marquee,.announce:focus-within ul.is-marquee{animation-play-state:paused}
+@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
 /* ───────────────────────── Header ───────────────────────── */
 #sentinel{height:1px;margin-bottom:-1px}
@@ -772,10 +779,18 @@ textarea.input{min-height:84px;resize:vertical}
 .lineup.has-wide img.wide{width:36%}
 .sheet-foot .stepper{flex:none}
 
-@media (max-width:979px){
+/* people who ask their device for less motion get the still bar: a few messages side by side, fewer on narrow screens */
+@media (prefers-reduced-motion:reduce){
+  .announce ul.is-marquee{animation:none !important;width:auto;flex-wrap:wrap;justify-content:center;gap:0 36px;padding:6px var(--edge)}
+  .announce ul.is-marquee li{padding:3px 0}
+  .announce ul.is-marquee li::before{display:none}
+  .announce ul.is-marquee li + li::before{display:block;left:-20px;width:3px;height:3px;margin-top:-1.5px}
+  .announce ul.is-marquee li[aria-hidden="true"]{display:none}
+}
+@media (prefers-reduced-motion:reduce) and (max-width:979px){
   .announce li:nth-child(n+2){position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
 }
-@media (min-width:980px) and (max-width:1365px){
+@media (prefers-reduced-motion:reduce) and (min-width:980px) and (max-width:1365px){
   .announce li:nth-child(n+3){position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
 }
 @media (min-width:980px){
@@ -3107,7 +3122,30 @@ function createPricing(STORE, PRODUCTS, BUNDLES, REFERRAL_CODES) {
     if (!STORE.sale) msgs.push('Buy 2 of the same product, save ' + pct(STORE.multiBuy.two) + ' — 3 or more, save ' + pct(STORE.multiBuy.threeOrMore));
     msgs.push(advanceFree ? 'Cash on delivery, or pay in advance for free delivery' : 'Cash on delivery across Pakistan');
     /* all messages are in the page; wide screens show them side by side, narrow ones the first */
-    $('#announce').innerHTML = msgs.map(function (m) { return '<li>' + m + '</li>'; }).join('');
+    var track = $('#announce');
+    var one = msgs.map(function (m) { return '<li>' + m + '</li>'; }).join('');
+    track.className = '';
+    track.innerHTML = one;
+    /* ticker: repeat the messages until one run is wider than the screen, then double it so the loop has no gap.
+       Only the first run is read aloud; the repeats are for the eye. */
+    function build() {
+      track.className = '';
+      track.innerHTML = one;
+      track.classList.add('is-marquee');
+      var w = track.scrollWidth || 1, reps = Math.max(1, Math.ceil((window.innerWidth + 80) / w));
+      var more = '', i;
+      for (i = 1; i < reps; i++) more += one.replace(/<li>/g, '<li aria-hidden="true">');
+      track.innerHTML = one + more + (one + more).replace(/<li>/g, '<li aria-hidden="true">').replace(/<li aria-hidden="true" aria-hidden="true">/g, '<li aria-hidden="true">');
+      track.style.setProperty('--ticker-dur', Math.max(20, Math.round(w * reps / 55)) + 's');   /* about 55 pixels a second */
+    }
+    build();
+    if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(build);
+    var tid = 0, lastW = window.innerWidth;
+    window.addEventListener('resize', function () {
+      if (window.innerWidth === lastW) return;                    /* ignore the mobile address bar resizing the height */
+      lastW = window.innerWidth;
+      window.clearTimeout(tid); tid = window.setTimeout(build, 250);
+    });
   }
   function renderStage() {
     var stage = $('#stage');
