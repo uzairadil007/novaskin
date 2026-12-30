@@ -517,6 +517,9 @@ textarea.input{min-height:84px;resize:vertical}
 .rev figcaption b{color:var(--ink);font-weight:600}
 .rev figcaption small{display:block;margin-top:4px;font-size:12.5px;color:var(--ink-mute)}
 .vp{margin-left:8px;padding:2px 8px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;background:var(--green-tint);color:var(--green);border-radius:20px}
+.rev-slot{border-style:dashed;border-color:var(--line-strong);background:transparent;align-items:flex-start}
+.rev-slot .slot-q{font:300 22px/1.3 var(--serif);color:var(--ink-soft)}
+.rev-slot .slot-s{font-size:13.5px;color:var(--ink-mute)}
 .rev-empty{grid-column:1/-1;padding:40px 24px;text-align:center;border:1px dashed var(--line-strong);border-radius:var(--r);color:var(--ink-soft)}
 .rev-empty .serif-line{font:300 30px/1.2 var(--serif);color:var(--ink);margin-bottom:6px}
 .rev-form-wrap{max-width:640px;margin:56px auto 0}
@@ -3541,7 +3544,12 @@ function createPricing(STORE, PRODUCTS, BUNDLES, REFERRAL_CODES) {
       }).join('');
     } else {
       score.hidden = true;
-      grid.innerHTML = '<div class="rev-empty" data-t="reviews-empty"><p class="serif-line">No reviews yet.</p><p>We only show real words from real customers, so this space is waiting for yours.</p></div>';
+      grid.innerHTML = '';
+    }
+    /* empty slots: placeholders, not reviews. They never count towards the score. Real reviews replace them. */
+    for (var k = list.length; k < 3; k++) {
+      grid.insertAdjacentHTML('beforeend', '<div class="rev rev-slot" data-t="review-slot"><span class="stars" aria-hidden="true">' + [1, 2, 3, 4, 5].map(function () { return '<span class="st">' + STAR + '</span>'; }).join('') + '</span>' +
+        '<p class="slot-q">Your review could be here.</p><p class="slot-s">We only show real words from real customers.</p><a class="link" href="#revForm" data-t="slot-write">Write a review</a></div>');
     }
     var opts = PRODUCTS.map(function (p) { return '<option value="' + esc(p.id) + '">' + esc(p.name) + '</option>'; }).join('');
     var stars = '';
