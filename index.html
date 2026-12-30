@@ -984,11 +984,11 @@ textarea.input{min-height:84px;resize:vertical}
    this comment block) to go back to the evergreen and gold look. */
 :root{
   --ivory:#FFFFFF; --porcelain:#FFFFFF; --stone:#F9DDE0; --stone-deep:#F3CBD0; --band:#FDEEEF;
-  --green:#D4001B; --green-deep:#A80015; --green-tint:#FDE6E8;
+  --green:#710014; --green-deep:#52000E; --green-tint:#F8E4E7;
   --ink:#1B1214; --ink-soft:#5A464A; --ink-mute:#745E62;
-  --gold:#D4001B; --gold-light:#FFC9CF; --bronze:#B00018;
+  --gold:#710014; --gold-light:#F5BFC7; --bronze:#710014;
   --line:#F2D6D9; --line-strong:#9A7A80;
-  --on-green:#FFF6F7; --on-green-mute:#FFE3E6;
+  --on-green:#FFF6F7; --on-green-mute:#F7D6DB;
   --r:20px;
 }
 body{background:#FFFFFF}
@@ -1042,13 +1042,13 @@ body{background:#FFFFFF}
 .card-foot{border-top-color:var(--line)}
 .price{color:var(--ink)}
 .bundle,.partner-panel,.rev,.rev-form,.rev-thanks{border-radius:24px}
-.bundle{border-color:var(--line);box-shadow:0 20px 40px -32px rgba(212,0,27,.35)}
+.bundle{border-color:var(--line);box-shadow:0 20px 40px -32px rgba(113,0,20,.35)}
 .input{border-radius:14px}
 .gift,.vp{border-radius:999px}
 .statement{background:var(--green)}
 .statement p{color:var(--gold-light)}
 .site-footer{background:var(--green)}
-.site-footer,.announce{--gold-light:#FFC9CF}
+.site-footer,.announce{--gold-light:#F5BFC7}
 .cp-ticket{border-radius:20px}
 .promo,.drawer,.sheet{border-radius:0}
 .promo{border-radius:24px}
@@ -1057,6 +1057,16 @@ body{background:#FFFFFF}
   .hero h1{margin-right:0}
   .stage{margin:0 var(--edge);border-radius:24px}
   .glass-card{display:none}
+}
+/* reviews slide sideways on phones */
+.rev-dots{display:none}
+@media (max-width:700px){
+  .rev-grid{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin:0 calc(var(--edge) * -1);padding:4px var(--edge) 6px;scroll-padding:0 var(--edge)}
+  .rev-grid::-webkit-scrollbar{display:none}
+  .rev-grid>.rev{flex:0 0 84%;scroll-snap-align:center}
+  .rev-dots{display:flex;justify-content:center;gap:8px;margin-top:14px}
+  .rev-dots i{width:8px;height:8px;border-radius:50%;background:var(--line-strong);opacity:.35;transition:all .25s var(--ease)}
+  .rev-dots i.on{width:22px;border-radius:8px;background:var(--green);opacity:1}
 }
 /* ═══════════════ end of theme ═══════════════ */
 </style>
@@ -1217,7 +1227,8 @@ body{background:#FFFFFF}
           </div>
           <div class="rev-score" id="revScore" hidden></div>
         </div>
-        <div class="rev-grid rv" id="revGrid"></div>
+        <div class="rev-grid rv" id="revGrid" tabindex="0" aria-label="Customer reviews, swipe to see more"></div>
+        <div class="rev-dots" id="revDots" aria-hidden="true"></div>
         <div class="rev-form-wrap rv" id="revFormWrap"></div>
       </div>
     </section>
@@ -3633,6 +3644,13 @@ function createPricing(STORE, PRODUCTS, BUNDLES, REFERRAL_CODES) {
       grid.insertAdjacentHTML('beforeend', '<div class="rev rev-slot" data-t="review-slot"><span class="stars" aria-hidden="true">' + [1, 2, 3, 4, 5].map(function () { return '<span class="st">' + STAR + '</span>'; }).join('') + '</span>' +
         '<p class="slot-q">Your review could be here.</p><p class="slot-s">We only show real words from real customers.</p><a class="link" href="#revForm" data-t="slot-write">Write a review</a></div>');
     }
+    var dots = $('#revDots'), cards = Array.prototype.slice.call(grid.querySelectorAll('.rev'));
+    dots.innerHTML = cards.map(function (_, i) { return '<i' + (i ? '' : ' class="on"') + '></i>'; }).join('');
+    function syncDots() {
+      var w = cards[0] ? cards[0].offsetWidth + 14 : 1, i = Math.min(cards.length - 1, Math.max(0, Math.round(grid.scrollLeft / w)));
+      Array.prototype.forEach.call(dots.children, function (d, k) { d.classList.toggle('on', k === i); });
+    }
+    grid.addEventListener('scroll', function () { window.requestAnimationFrame(syncDots); }, { passive: true });
     var opts = PRODUCTS.map(function (p) { return '<option value="' + esc(p.id) + '">' + esc(p.name) + '</option>'; }).join('');
     var stars = '';
     for (var i = 5; i >= 1; i--) stars += '<input type="radio" name="rating" id="rate' + i + '" value="' + i + '"><label for="rate' + i + '" title="' + i + ' star' + (i > 1 ? 's' : '') + '">' + STAR + '<span class="sr">' + i + ' star' + (i > 1 ? 's' : '') + '</span></label>';
