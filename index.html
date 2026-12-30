@@ -505,6 +505,43 @@ textarea.input{min-height:84px;resize:vertical}
 .done-icon svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .done h3{margin-top:22px;font:300 40px/1.05 var(--serif);letter-spacing:-.02em}
 .done .oid{margin-top:10px;font-size:15px;color:var(--ink-soft)}
+.rev-score{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--ink-soft)}
+.rev-score b{font:300 44px/1 var(--serif);color:var(--ink)}
+.stars{display:inline-flex;gap:2px}
+.stars .st svg{width:16px;height:16px;display:block;fill:none;stroke:var(--gold);stroke-width:1.4;stroke-linejoin:round}
+.stars .st.on svg{fill:var(--gold)}
+.rev-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
+.rev{margin:0;padding:26px;background:var(--porcelain);border:1px solid var(--line);border-radius:var(--r);display:flex;flex-direction:column;gap:14px}
+.rev blockquote{margin:0;font:300 20px/1.45 var(--serif);color:var(--ink);text-wrap:pretty}
+.rev figcaption{margin-top:auto;font-size:14px;color:var(--ink-soft)}
+.rev figcaption b{color:var(--ink);font-weight:600}
+.rev figcaption small{display:block;margin-top:4px;font-size:12.5px;color:var(--ink-mute)}
+.vp{margin-left:8px;padding:2px 8px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;background:var(--green-tint);color:var(--green);border-radius:20px}
+.rev-empty{grid-column:1/-1;padding:40px 24px;text-align:center;border:1px dashed var(--line-strong);border-radius:var(--r);color:var(--ink-soft)}
+.rev-empty .serif-line{font:300 30px/1.2 var(--serif);color:var(--ink);margin-bottom:6px}
+.rev-form-wrap{max-width:640px;margin:56px auto 0}
+.rev-form{display:flex;flex-direction:column;gap:6px;padding:32px;background:var(--porcelain);border:1px solid var(--line);border-radius:var(--r);position:relative}
+.rev-form h3{font:300 30px/1.1 var(--serif)}
+.rev-form .flabel{margin-top:14px;display:block}
+.rev-form .opt{text-transform:none;letter-spacing:0;color:var(--ink-mute)}
+.rev-form fieldset{border:0;padding:0;margin:0}
+.rev-two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.rev-form textarea.input{resize:vertical;min-height:110px}
+.rev-ok{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:14px;color:var(--ink-soft);cursor:pointer}
+.rev-ok input{margin-top:3px;width:18px;height:18px;accent-color:var(--green)}
+.rev-form .btn{margin-top:14px}
+.rate-row{display:inline-flex;flex-direction:row-reverse;justify-content:flex-end;gap:4px;margin-top:6px}
+.rate-row input{position:absolute;opacity:0;pointer-events:none}
+.rate-row label{cursor:pointer;padding:4px}
+.rate-row svg{width:32px;height:32px;display:block;fill:none;stroke:var(--gold);stroke-width:1.3;stroke-linejoin:round;transition:fill .15s,transform .15s}
+.rate-row label:hover svg,.rate-row label:hover~label svg,.rate-row input:checked~label svg{fill:var(--gold)}
+.rate-row input:focus-visible+label{outline:2px solid var(--green);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.rev-thanks{text-align:center;padding:40px 24px;background:var(--porcelain);border:1px solid var(--line);border-radius:var(--r);outline:none}
+.rev-thanks .done-icon{margin:0 auto}
+.rev-thanks h3{font:300 32px/1.1 var(--serif);margin-top:18px}
+.rev-thanks p{margin-top:8px;color:var(--ink-soft)}
+@media (max-width:560px){.rev-two{grid-template-columns:1fr}.rev-form{padding:22px}.rev-score{margin-top:16px}}
 .done .oid b{font-weight:600;color:var(--ink);letter-spacing:.02em}
 /* thank-you coupon: ticket drops in, sheen sweeps across, number counts up, gold sparks burst */
 .cp-box{padding-top:12px}
@@ -1085,6 +1122,22 @@ textarea.input{min-height:84px;resize:vertical}
       </div>
     </section>
 
+    <!-- Reviews -->
+    <section class="section" id="reviews" aria-labelledby="reviews-title">
+      <div class="wrap">
+        <div class="section-head rv">
+          <div>
+            <p class="label eyebrow">Reviews</p>
+            <h2 id="reviews-title" style="margin-top:22px">In your <em>own words</em></h2>
+            <p class="sub" id="reviewsSub">Real reviews from people who bought from us. Used it? Tell us how it went.</p>
+          </div>
+          <div class="rev-score" id="revScore" hidden></div>
+        </div>
+        <div class="rev-grid rv" id="revGrid"></div>
+        <div class="rev-form-wrap rv" id="revFormWrap"></div>
+      </div>
+    </section>
+
     <!-- Statement -->
     <section class="statement" aria-label="Our approach">
       <div class="wrap rv">
@@ -1149,6 +1202,7 @@ textarea.input{min-height:84px;resize:vertical}
       <nav class="foot-col" aria-label="Help">
         <h3>Help</h3>
         <ul>
+          <li><a href="#reviews">Reviews</a></li>
           <li><a href="#faq">FAQ</a></li>
           <li><a href="https://wa.me/923125542063?text=Hi%20Nova%20Skin%2C%20I%20have%20a%20question." target="_blank" rel="noopener" data-wa="Hi Nova Skin, I have a question.">Chat on WhatsApp</a></li>
           <li><a href="#partners">Partners</a></li>
@@ -1213,8 +1267,9 @@ textarea.input{min-height:84px;resize:vertical}
     <a href="#bundles">Bundles <span aria-hidden="true">02</span></a>
     <a href="#routine">Routine <span aria-hidden="true">03</span></a>
     <a href="#ingredients">Ingredients <span aria-hidden="true">04</span></a>
-    <a href="#partners">Partners <span aria-hidden="true">05</span></a>
-    <a href="#faq">FAQ <span aria-hidden="true">06</span></a>
+    <a href="#reviews">Reviews <span aria-hidden="true">05</span></a>
+    <a href="#partners">Partners <span aria-hidden="true">06</span></a>
+    <a href="#faq">FAQ <span aria-hidden="true">07</span></a>
   </nav>
   <div class="menu-foot">
     <a class="btn btn-primary btn-block" href="https://wa.me/923125542063?text=Hi%20Nova%20Skin%2C%20I%20have%20a%20question." target="_blank" rel="noopener" data-wa="Hi Nova Skin, I have a question.">Chat on WhatsApp</a>
@@ -1566,6 +1621,16 @@ const INGREDIENT_GUIDE = [
   { name: 'Kojic acid & alpha arbutin', line: 'Help reduce the look of dark spots and uneven tone with regular use.', match: ['kojic', 'arbutin'] },
   { name: 'Hyaluronic acid', line: 'A humectant that holds water in the skin, so it feels smooth and comfortable.', match: ['hyaluron'] },
   { name: 'Glutathione', line: 'An antioxidant used in brightening formulas.', match: ['glutathione'] },
+];
+
+/* ── REVIEWS ──────────────────────────────────────────────────
+   Only real reviews go here. Customers send theirs with the form on the page; it arrives in your
+   inbox, and once you have checked it you paste it below. Nothing appears on the site until you do.
+   Format:  { name: 'Ayesha', city: 'Lahore', rating: 5, product: 'p1', date: '2027-01-12',
+              text: 'What the customer wrote.', verified: true }
+   "product" is optional (a product id such as 'p1'). Set verified: true only if you confirmed
+   they ordered from you. The average and the count are worked out from this list. */
+const REVIEWS = [
 ];
 
 /* ── FAQ ─────────────────────────────────────────────────────────────────────
@@ -3445,6 +3510,84 @@ function createPricing(STORE, PRODUCTS, BUNDLES, REFERRAL_CODES) {
       .replace(/\{ref\}/g, pct(STORE.referralRate)).replace(/\{whatsapp\}/g, STORE.whatsappDisplay.replace(/ /g, ' '))
       .replace(/\{socialLine\}/g, social ? ' You\'ll also find us on ' + social + '.' : '');
   }
+  /* ───────────── reviews ───────────── */
+  var STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.6 5.600 6.100.7-4.500 4.200 1.200 6.100L12 16.800 6.600 19.800l1.200-6.100L3.300 9.500l6.100-.7z"/></svg>';
+  function starsHTML(n) {
+    var h = '';
+    for (var i = 1; i <= 5; i++) h += '<span class="st' + (i <= Math.round(n) ? ' on' : '') + '">' + STAR + '</span>';
+    return '<span class="stars" role="img" aria-label="' + (Math.round(n * 10) / 10) + ' out of 5 stars">' + h + '</span>';
+  }
+  function cleanReviews() {
+    return (typeof REVIEWS !== 'undefined' && Array.isArray(REVIEWS) ? REVIEWS : []).filter(function (r) {
+      return r && typeof r.text === 'string' && r.text.trim() && r.rating >= 1 && r.rating <= 5 && typeof r.name === 'string' && r.name.trim();
+    }).map(function (r) {
+      var prod = r.product && Pricing.item(r.product) ? Pricing.item(r.product).ref.name : '';
+      var d = r.date ? new Date(r.date) : null;
+      return { name: r.name.trim(), city: typeof r.city === 'string' ? r.city.trim() : '', rating: Math.round(r.rating), text: r.text.trim(), product: prod, verified: r.verified === true,
+               when: d && !isNaN(d) ? d.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' }) : '' };
+    });
+  }
+  function renderReviews() {
+    var list = cleanReviews(), grid = $('#revGrid'), score = $('#revScore');
+    if (list.length) {
+      var avg = list.reduce(function (a, r) { return a + r.rating; }, 0) / list.length;
+      score.hidden = false;
+      score.innerHTML = '<b class="num">' + (Math.round(avg * 10) / 10).toFixed(1) + '</b>' + starsHTML(avg) + '<span>' + list.length + (list.length === 1 ? ' review' : ' reviews') + '</span>';
+      grid.innerHTML = list.map(function (r) {
+        return '<figure class="rev" data-t="review">' + starsHTML(r.rating) + '<blockquote>' + esc(r.text) + '</blockquote>' +
+          '<figcaption><b>' + esc(r.name) + '</b>' + (r.city ? ', ' + esc(r.city) : '') +
+          (r.verified ? '<span class="vp">Verified buyer</span>' : '') +
+          (r.product || r.when ? '<small>' + esc([r.product, r.when].filter(Boolean).join(' · ')) + '</small>' : '') + '</figcaption></figure>';
+      }).join('');
+    } else {
+      score.hidden = true;
+      grid.innerHTML = '<div class="rev-empty" data-t="reviews-empty"><p class="serif-line">No reviews yet.</p><p>We only show real words from real customers, so this space is waiting for yours.</p></div>';
+    }
+    var opts = PRODUCTS.map(function (p) { return '<option value="' + esc(p.id) + '">' + esc(p.name) + '</option>'; }).join('');
+    var stars = '';
+    for (var i = 5; i >= 1; i--) stars += '<input type="radio" name="rating" id="rate' + i + '" value="' + i + '"><label for="rate' + i + '" title="' + i + ' star' + (i > 1 ? 's' : '') + '">' + STAR + '<span class="sr">' + i + ' star' + (i > 1 ? 's' : '') + '</span></label>';
+    $('#revFormWrap').innerHTML = '<form class="rev-form" id="revForm" novalidate data-t="review-form">' +
+      '<h3>Write a review</h3><p class="fine" style="margin-top:6px">Takes a minute. We read every one and publish it after checking.</p>' +
+      '<fieldset class="rev-rate"><legend class="flabel">Your rating</legend><div class="rate-row">' + stars + '</div></fieldset>' +
+      '<div class="rev-two"><div><label class="flabel" for="revName">First name</label><input class="input" id="revName" name="name" autocomplete="given-name" maxlength="40"></div>' +
+      '<div><label class="flabel" for="revCity">City <span class="opt">(optional)</span></label><input class="input" id="revCity" name="city" autocomplete="address-level2" maxlength="40"></div></div>' +
+      '<label class="flabel" for="revProd">Product</label><select class="input" id="revProd" name="product"><option value="">Choose a product</option>' + opts + '</select>' +
+      '<label class="flabel" for="revText">Your review</label><textarea class="input" id="revText" name="text" rows="4" maxlength="800" placeholder="How long have you used it? What changed for you?"></textarea>' +
+      '<input type="text" name="botcheck" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">' +
+      '<label class="rev-ok"><input type="checkbox" id="revOk"><span>You may show my first name and city with my review.</span></label>' +
+      '<p class="err" id="revErr" role="alert"></p>' +
+      '<button class="btn btn-primary" type="submit" data-t="review-send">Send my review</button></form>';
+    var form = $('#revForm'), err = $('#revErr');
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var v = function (n) { return (form.elements[n].value || '').trim(); };
+      var rating = (form.querySelector('input[name=rating]:checked') || {}).value;
+      var msg = '';
+      if (!rating) msg = 'Please choose a star rating.';
+      else if (!v('name')) msg = 'Please add your first name.';
+      else if (!v('product')) msg = 'Please choose the product you are reviewing.';
+      else if (v('text').length < 15) msg = 'Please write a little more (at least a sentence).';
+      else if (!$('#revOk').checked) msg = 'Please tick the box so we may show your review.';
+      else if (form.elements.botcheck.value) msg = 'Could not send. Please try again.';
+      else if (session.get('nova.rev.v1', '')) msg = 'Thank you. You have already sent a review in this visit.';
+      err.textContent = msg;
+      if (msg) { announce(msg); return; }
+      var btn = $('[data-t=review-send]', form); btn.disabled = true; btn.textContent = 'Sending…';
+      var prod = Pricing.item(v('product'));
+      window.fetch('https://api.web3forms.com/submit', {
+        method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ access_key: STORE.web3formsKey, subject: (isLive() ? '' : '[TEST] ') + 'New review (' + rating + '/5) — ' + STORE.name, from_name: v('name'),
+          rating: rating + ' / 5', product: prod ? prod.ref.name : v('product'), review: v('text'), customer_name: v('name'), customer_city: v('city') || '—', permission_to_show: 'Yes' })
+      }).then(function (res) { return res.json().then(function (b) { return !!(res.ok && b && b.success === true); }, function () { return false; }); }, function () { return false; })
+        .then(function (ok) {
+          if (!ok) { btn.disabled = false; btn.textContent = 'Send my review'; err.textContent = 'Could not send just now. Please try again, or send it to us on WhatsApp.'; return; }
+          session.set('nova.rev.v1', '1');
+          $('#revFormWrap').innerHTML = '<div class="rev-thanks" data-t="review-thanks" tabindex="-1"><div class="done-icon">' + I.check + '</div><h3>Thank you, ' + esc(first(v('name'))) + '.</h3><p>We read every review. Yours will appear here once we have checked it.</p></div>';
+          var t = $('[data-t=review-thanks]'); if (t) t.focus();
+          announce('Thank you. Your review was sent.');
+        });
+    });
+  }
   function renderFaq() {
     $('#faqList').innerHTML = FAQ.map(function (f) {
       var a = !hasThreshold && f.aNoThreshold ? f.aNoThreshold : f.a;
@@ -3697,7 +3840,7 @@ function createPricing(STORE, PRODUCTS, BUNDLES, REFERRAL_CODES) {
   function safely(fn) {
     try { fn(); } catch (e) { try { window.console.error('Nova Skin: part of the page could not be shown.', e); } catch (e2) { /* no console */ } }
   }
-  [renderBindings, renderAnnounce, renderStage, renderGrid, renderBundles, renderRoutine, renderIngredients, renderFaq, renderJsonLd].forEach(safely);
+  [renderBindings, renderAnnounce, renderStage, renderGrid, renderBundles, renderRoutine, renderIngredients, renderReviews, renderFaq, renderJsonLd].forEach(safely);
   if (!$('[data-t="product-card"]')) throw new Error('Shop settings: the collection could not be shown.');
   renderDrawer();
   safely(setupObservers);
