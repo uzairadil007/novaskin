@@ -117,7 +117,7 @@ var SHOP_URL = 'https://novaskinofficial.com';
       '<div class="cards"><div class="c ap"><span>Approved bonus</span><b>' + rs(t.approved_bonus) + '</b><small>approved, waiting to be paid to you</small></div>' +
       '<div class="c pe"><span>Awaiting approval</span><b>' + rs(t.pending_bonus) + '</b><small>' + Number(t.pending_orders) + ' order' + (Number(t.pending_orders) === 1 ? '' : 's') + ' being checked (an estimate)</small></div>' +
       '<div class="c pd"><span>Paid to you</span><b>' + rs(t.paid_bonus) + '</b><small>already sent</small></div></div>' +
-      '<div class="card" style="padding:14px 20px"><b>' + Number(t.approved_orders) + '</b> approved orders · <b>' + Number(t.orders) + '</b> orders in total · <b>' + rs(t.sales) + '</b> sales through your code</div>' +
+      '<div class="card" style="padding:14px 20px"><b>' + Number(t.approved_orders) + '</b> approved · <b>' + Number(t.orders) + '</b> in total · <b>' + rs(t.sales) + '</b> sales through your code</div>' +
       '<h3>Your orders</h3>' + (d.orders.length ? d.orders.map(function (o) {
         var s = status(o);
         return '<div class="o"><div><div class="n">' + esc(o.order_no) + '</div><div class="m">' + esc(day(o.created_at)) + ' · order value ' + rs(o.goods) + '</div><div class="m">' + esc(o.items || '') + '</div></div>' +
