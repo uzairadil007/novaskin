@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Nova Skin · Reviews admin</title>
+<style>
+:root{--crimson:#710014;--deep:#52000E;--blush:#FDEEEF;--line:#F2D6D9;--ink:#1B1214;--soft:#5A464A}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--blush);color:var(--ink);min-height:100vh}
+header{background:var(--crimson);color:#fff;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;z-index:5}
+header b{font-size:20px;letter-spacing:-.02em}header b i{font-style:normal;color:#F5BFC7}
+header small{opacity:.85;display:block;font-size:13px}
+button{font:inherit;cursor:pointer;border:0;border-radius:999px;padding:10px 18px;font-weight:600}
+.btn{background:var(--crimson);color:#fff}.btn:hover{background:var(--deep)}
+.ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.55);padding:7px 14px;font-size:14px}
+.danger{background:#fff;color:var(--crimson);border:1.5px solid var(--crimson);padding:8px 16px;font-size:14px}.danger:hover{background:var(--crimson);color:#fff}
+main{max-width:860px;margin:0 auto;padding:20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 10px 30px -22px rgba(82,0,14,.5)}
+#login{max-width:420px;margin:60px auto}
+#login h1{font-size:24px;margin-bottom:4px}#login p{color:var(--soft);margin-bottom:18px;font-size:15px}
+label{display:block;font-weight:600;font-size:14px;margin:12px 0 4px}
+input[type=email],input[type=password],input[type=search]{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;font:inherit;background:#fff}
+input:focus{outline:2px solid var(--crimson);border-color:var(--crimson)}
+.err{color:#b00020;font-size:14px;margin-top:10px;min-height:20px}
+#stats{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.stat{flex:1 1 120px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+.stat b{display:block;font-size:26px;color:var(--crimson);line-height:1.1}.stat span{font-size:13px;color:var(--soft)}
+.bar{display:flex;gap:10px;margin-bottom:16px}.bar input{flex:1}
+.rev{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:12px}
+.rev .top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.stars{color:#C9970C;letter-spacing:2px;font-size:18px}.stars s{color:#e6d9d9;text-decoration:none}
+.rev p{margin:8px 0;white-space:pre-wrap;word-break:break-word}
+.meta{font-size:13px;color:var(--soft)}
+.empty{text-align:center;color:var(--soft);padding:40px 10px}
+.note{font-size:13px;color:var(--soft);margin-top:18px;text-align:center}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header>
+  <div><b>Nova Skin<i>.</i></b><small>Reviews admin</small></div>
+  <button class="ghost" id="logout" hidden>Log out</button>
+</header>
+<main>
+  <section class="card" id="login">
+    <h1>Admin login</h1>
+    <p>Only the shop owner can sign in here.</p>
+    <form id="loginForm">
+      <label for="em">Email</label><input type="email" id="em" autocomplete="username" required>
+      <label for="pw">Password</label><input type="password" id="pw" autocomplete="current-password" required>
+      <p class="err" id="loginErr" role="alert"></p>
+      <button class="btn" type="submit" style="width:100%;margin-top:6px">Log in</button>
+    </form>
+  </section>
+
+  <section id="panel" hidden>
+    <div id="stats"></div>
+    <div class="bar"><input type="search" id="q" placeholder="Search name, city or words in a review"><button class="btn" id="refresh">Refresh</button></div>
+    <div id="list"></div>
+    <p class="note">Removing a review deletes it for good and it disappears from the website at once.</p>
+  </section>
+</main>
+
+<script>
+/* ── Settings: the same two values as in index.html (STORE.reviews). The key is the public "anon" key. ── */
+var SUPABASE_URL = '';
+var SUPABASE_ANON_KEY = '';
+/* product ids → names (shown next to each review) */
+var PRODUCT_NAMES = { p1: 'Brightening Face Wash', p2: 'Anti-Acne Serum', p5: 'Vitamin-C Whitening Serum', p6: 'Acne Removal Face Wash', p7: 'Sun Block SPF 60', p8: 'Whitening Cream' };
+
+(function () {
+  var $ = function (s) { return document.querySelector(s); };
+  var token = null, rows = [];
+  function esc(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function api(path, opts) {
+    opts = opts || {};
+    opts.headers = Object.assign({ apikey: SUPABASE_ANON_KEY, Authorization: 'Bearer ' + (token || SUPABASE_ANON_KEY), 'Content-Type': 'application/json' }, opts.headers || {});
+    return window.fetch(SUPABASE_URL + path, opts);
+  }
+  function show(loggedIn) { $('#login').hidden = loggedIn; $('#panel').hidden = !loggedIn; $('#logout').hidden = !loggedIn; }
+  function stars(n) { var h = ''; for (var i = 1; i <= 5; i++) h += i <= n ? '★' : '<s>★</s>'; return '<span class="stars" aria-label="' + n + ' out of 5">' + h + '</span>'; }
+  function draw() {
+    var q = ($('#q').value || '').toLowerCase().trim();
+    var list = rows.filter(function (r) { return !q || (r.name + ' ' + r.city + ' ' + r.text).toLowerCase().indexOf(q) > -1; });
+    var avg = rows.length ? rows.reduce(function (a, r) { return a + r.rating; }, 0) / rows.length : 0;
+    $('#stats').innerHTML = '<div class="stat"><b>' + rows.length + '</b><span>reviews</span></div><div class="stat"><b>' + (rows.length ? avg.toFixed(1) : '–') + '</b><span>average rating</span></div>';
+    $('#list').innerHTML = list.length ? list.map(function (r) {
+      var when = new Date(r.created_at).toLocaleString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+      return '<article class="rev"><div class="top"><div>' + stars(r.rating) + '<div class="meta"><b>' + esc(r.name) + '</b>' + (r.city ? ', ' + esc(r.city) : '') + ' · ' + esc(PRODUCT_NAMES[r.product] || r.product || 'no product') + '</div></div>' +
+        '<button class="danger" data-id="' + r.id + '">Remove</button></div><p>' + esc(r.text) + '</p><div class="meta">' + esc(when) + (r.ip ? ' · IP ' + esc(String(r.ip).split(',')[0]) : '') + '</div></article>';
+    }).join('') : '<p class="empty">' + (rows.length ? 'No reviews match your search.' : 'No reviews yet.') + '</p>';
+  }
+  function load() {
+    $('#list').innerHTML = '<p class="empty">Loading…</p>';
+    return api('/rest/v1/reviews?select=id,created_at,name,city,rating,product,text,ip&order=created_at.desc&limit=500').then(function (r) {
+      if (r.status === 401) { logout(); throw new Error('Please log in again.'); }
+      return r.json();
+    }).then(function (a) { rows = Array.isArray(a) ? a : []; draw(); }).catch(function (e) { $('#list').innerHTML = '<p class="empty">' + esc(e.message || 'Could not load reviews.') + '</p>'; });
+  }
+  function logout() { token = null; try { sessionStorage.removeItem('nova.admin'); } catch (e) {} show(false); }
+  $('#loginForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var err = $('#loginErr'); err.textContent = '';
+    if (!SUPABASE_URL || !SUPABASE_ANON_KEY) { err.textContent = 'This panel is not connected yet (settings missing).'; return; }
+    window.fetch(SUPABASE_URL + '/auth/v1/token?grant_type=password', { method: 'POST', headers: { apikey: SUPABASE_ANON_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ email: $('#em').value.trim(), password: $('#pw').value }) })
+      .then(function (r) { return r.json().then(function (b) { return { ok: r.ok, b: b }; }); })
+      .then(function (x) {
+        if (!x.ok || !x.b.access_token) { err.textContent = 'Wrong email or password.'; return; }
+        token = x.b.access_token; try { sessionStorage.setItem('nova.admin', token); } catch (e) {}
+        $('#pw').value = ''; show(true); load();
+      }).catch(function () { err.textContent = 'Could not connect. Check your internet and try again.'; });
+  });
+  $('#logout').addEventListener('click', logout);
+  $('#refresh').addEventListener('click', load);
+  $('#q').addEventListener('input', draw);
+  $('#list').addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-id]'); if (!b) return;
+    var r = rows.filter(function (x) { return String(x.id) === b.getAttribute('data-id'); })[0]; if (!r) return;
+    if (!window.confirm('Remove this review by ' + r.name + '? This cannot be undone.')) return;
+    b.disabled = true; b.textContent = 'Removing…';
+    api('/rest/v1/reviews?id=eq.' + encodeURIComponent(r.id), { method: 'DELETE', headers: { Prefer: 'return=representation' } }).then(function (res) {
+      if (res.status === 401) { logout(); throw new Error('Please log in again.'); }
+      return res.json();
+    }).then(function (gone) {
+      if (!Array.isArray(gone) || !gone.length) throw new Error('Could not remove it. Check that you are logged in as the admin.');
+      rows = rows.filter(function (x) { return x.id !== r.id; }); draw();
+    }).catch(function (e) { window.alert(e.message || 'Could not remove it.'); b.disabled = false; b.textContent = 'Remove'; });
+  });
+  try { var t = sessionStorage.getItem('nova.admin'); if (t) { token = t; show(true); load(); } } catch (e) {}
+})();
+</script>
+</body>
+</html>

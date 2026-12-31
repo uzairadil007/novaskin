@@ -1,17 +1,25 @@
-# Automatic reviews — set-up (about 5 minutes)
+# Automatic reviews + admin panel (about 10 minutes, free)
 
-1. Go to https://sheets.google.com and create a new blank sheet. Name it "Nova Skin reviews".
-2. In the sheet: **Extensions → Apps Script**. Delete the sample code, paste in everything from `Code.gs`, click **Save**.
-3. Click **Deploy → New deployment → Web app**. Set **Execute as: Me** and **Who has access: Anyone**. Click Deploy and allow the permissions.
-4. Copy the **Web app URL** (it ends in `/exec`) and send it to Claude, or paste it into `reviewsApi: ''` in `index.html`.
-5. Test: submit a review on the website. A new row appears in the sheet's "Reviews" tab and the review shows on the page.
+Everyone can post a review on the page and it shows straight away. You can remove any review from `/admin.html`.
+This uses Supabase (free plan, no card needed).
 
-## Running it day to day
-- **Status = approved** → shown on the website. **held** → not shown (the Flags column says why: language, health claim, link or number, duplicate, too many at once). **hidden** → taken down.
-- To publish a held review, change its Status to `approved`. To remove any review, change it to `hidden`. Changes show on the site within a minute.
-- Every review also still arrives by email, as before.
+## 1. Create the database
+1. Go to https://supabase.com, sign up, click **New project**. Name it "novaskin", choose a database password (save it) and a region near Pakistan (e.g. Singapore or Mumbai).
+2. When it is ready, open **SQL Editor → New query**, paste everything from `supabase.sql`, click **Run**.
+
+## 2. Create your admin login
+1. **Authentication → Users → Add user → Create new user**. Enter your email and a strong password. Tick "Auto Confirm User".
+2. **Authentication → Sign In / Providers → Email**: turn **off** "Allow new users to sign up" (so nobody else can make an account).
+
+## 3. Send two values to Claude
+**Project Settings → API**: copy the **Project URL** and the **anon public** key (the anon key is meant to be public; never send the `service_role` key). Claude puts them into `index.html` and `admin.html` and tests it.
+
+## Using it
+- Open `https://novaskinofficial.com/admin.html`, log in, and press **Remove** next to any review. It disappears from the website straight away.
+- Every review also still arrives by email.
 
 ## Things to know
-- Reviews of every star rating are shown. Hiding low ratings would mislead shoppers.
-- Reviews are not verified purchases (the site cannot tell). They show without a "Verified buyer" tick.
-- If you edit the script later, use **Deploy → Manage deployments → Edit → New version** so the URL stays the same.
+- Reviews are not checked before they appear. Look at the admin page regularly and remove anything abusive, false or making medical promises.
+- Each visitor can post 3 reviews per 10 minutes, and 60 reviews per hour overall.
+- Reviews are not verified purchases, so there is no "Verified buyer" tick.
+- The free Supabase plan pauses a project after a week with no activity; if reviews stop loading, open the project in Supabase and press Restore.

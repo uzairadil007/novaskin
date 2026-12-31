@@ -1411,7 +1411,7 @@ const STORE = {
                                            // in the no-JavaScript notice near the top of the page: change it there too.
   whatsappDisplay: '+92 312 5542063',      // the same number as customers should read it
   web3formsKey: '53c35f07-589a-4063-bf63-7a5363b9cbb8',   // where order emails are sent from
-  reviewsApi: '',                          // automatic reviews: paste the Google Apps Script web-app URL here (see reviews-setup/README.md). Left blank, reviews only arrive by email.
+  reviews: { url: '', key: '' },           // automatic reviews: your Supabase project URL and public (anon) key (see reviews-setup/README.md). Left blank, reviews only arrive by email.
 
   delivery: {
     fee: 250,                    // cash-on-delivery delivery charge
@@ -3660,7 +3660,7 @@ function createPricing(STORE, PRODUCTS, BUNDLES, REFERRAL_CODES) {
     var stars = '';
     for (var i = 5; i >= 1; i--) stars += '<input type="radio" name="rating" id="rate' + i + '" value="' + i + '"><label for="rate' + i + '" title="' + i + ' star' + (i > 1 ? 's' : '') + '">' + STAR + '<span class="sr">' + i + ' star' + (i > 1 ? 's' : '') + '</span></label>';
     $('#revFormWrap').innerHTML = '<form class="rev-form" id="revForm" novalidate data-t="review-form">' +
-      '<h3>Write a review</h3><p class="fine" style="margin-top:6px">Takes a minute. We read every one and publish it after checking.</p>' +
+      '<h3>Write a review</h3><p class="fine" style="margin-top:6px">Takes a minute. Your review appears on this page straight away.</p>' +
       '<fieldset class="rev-rate"><legend class="flabel">Your rating</legend><div class="rate-row">' + stars + '</div></fieldset>' +
       '<div class="rev-two"><div><label class="flabel" for="revName">First name</label><input class="input" id="revName" name="name" autocomplete="given-name" maxlength="40"></div>' +
       '<div><label class="flabel" for="revCity">City <span class="opt">(optional)</span></label><input class="input" id="revCity" name="city" autocomplete="address-level2" maxlength="40"></div></div>' +
@@ -3687,11 +3687,11 @@ function createPricing(STORE, PRODUCTS, BUNDLES, REFERRAL_CODES) {
       if (msg) { announce(msg); return; }
       var btn = $('[data-t=review-send]', form); btn.disabled = true; btn.textContent = 'Sending…';
       var prod = Pricing.item(v('product'));
-      var apiResult = { ok: false, status: '' };
-      var apiCall = !STORE.reviewsApi ? Promise.resolve(apiResult) : window.fetch(STORE.reviewsApi, {
-        method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({ name: v('name'), city: v('city'), rating: Number(rating), product: v('product'), text: v('text'), permission: true, hp: form.elements.botcheck.value })
-      }).then(function (r) { return r.json(); }).then(function (b) { apiResult = { ok: !!(b && b.ok), status: b && b.status || '', review: b && b.review }; return apiResult; }, function () { return apiResult; });
+      var rv = STORE.reviews || {}, apiResult = { ok: false };
+      var apiCall = !(rv.url && rv.key) ? Promise.resolve(apiResult) : window.fetch(rv.url + '/rest/v1/reviews?select=' + REV_COLS, {
+        method: 'POST', headers: { apikey: rv.key, Authorization: 'Bearer ' + rv.key, 'Content-Type': 'application/json', Prefer: 'return=representation' },
+        body: JSON.stringify({ name: v('name'), city: v('city'), rating: Number(rating), product: v('product'), text: v('text') })
+      }).then(function (r) { return r.ok ? r.json() : null; }).then(function (rows) { if (rows && rows[0]) apiResult = { ok: true, review: fromRow(rows[0]) }; return apiResult; }, function () { return apiResult; });
       window.fetch('https://api.web3forms.com/submit', {
         method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({ access_key: STORE.web3formsKey, subject: (isLive() ? '' : '[TEST] ') + 'New review (' + rating + '/5) — ' + STORE.name, from_name: v('name'),
@@ -3699,20 +3699,24 @@ function createPricing(STORE, PRODUCTS, BUNDLES, REFERRAL_CODES) {
       }).then(function (res) { return res.json().then(function (b) { return !!(res.ok && b && b.success === true); }, function () { return false; }); }, function () { return false; })
         .then(function (mailOk) { return apiCall.then(function (a) { return mailOk || a.ok; }); })
         .then(function (ok) {
-          if (ok && apiResult.ok && apiResult.status === 'approved' && apiResult.review) { LIVE_REVIEWS.unshift(apiResult.review); renderReviews(true); }
+          if (ok && apiResult.ok && apiResult.review) { LIVE_REVIEWS.unshift(apiResult.review); renderReviews(true); }
           if (!ok) { btn.disabled = false; btn.textContent = 'Send my review'; err.textContent = 'Could not send just now. Please try again, or send it to us on WhatsApp.'; return; }
           session.set('nova.rev.v1', '1');
-          $('#revFormWrap').innerHTML = '<div class="rev-thanks" data-t="review-thanks" tabindex="-1"><div class="done-icon">' + I.check + '</div><h3>Thank you, ' + esc(first(v('name'))) + '.</h3><p>' + (apiResult.ok && apiResult.status === 'approved' ? 'Your review is now on this page.' : 'We read every review. Yours will appear here once we have checked it.') + '</p></div>';
+          $('#revFormWrap').innerHTML = '<div class="rev-thanks" data-t="review-thanks" tabindex="-1"><div class="done-icon">' + I.check + '</div><h3>Thank you, ' + esc(first(v('name'))) + '.</h3><p>' + (apiResult.ok ? 'Your review is now on this page.' : 'We read every review. Yours will appear here once we have checked it.') + '</p></div>';
           var t = $('[data-t=review-thanks]'); if (t) t.focus();
           announce('Thank you. Your review was sent.');
         });
     });
   }
+  var REV_COLS = 'id,created_at,name,city,rating,product,text';
+  function fromRow(r) { return { name: r.name, city: r.city || '', rating: r.rating, product: r.product || '', date: r.created_at, text: r.text, verified: false }; }
   function loadLiveReviews() {
-    if (!STORE.reviewsApi) return;
-    window.fetch(STORE.reviewsApi + (STORE.reviewsApi.indexOf('?') > -1 ? '&' : '?') + 'action=list').then(function (r) { return r.json(); }).then(function (a) {
-      if (Array.isArray(a)) { LIVE_REVIEWS = a.slice(0, 60); renderReviews(true); }
-    }).catch(function () {});
+    var rv = STORE.reviews || {};
+    if (!rv.url || !rv.key) return;
+    window.fetch(rv.url + '/rest/v1/reviews?select=' + REV_COLS + '&order=created_at.desc&limit=60', { headers: { apikey: rv.key, Authorization: 'Bearer ' + rv.key } })
+      .then(function (r) { return r.ok ? r.json() : []; }).then(function (a) {
+        if (Array.isArray(a)) { LIVE_REVIEWS = a.map(fromRow); renderReviews(true); }
+      }).catch(function () {});
   }
   function renderFaq() {
     $('#faqList').innerHTML = FAQ.map(function (f) {
