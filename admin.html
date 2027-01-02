@@ -10,14 +10,14 @@
 :root{--crimson:#710014;--deep:#52000E;--rose:#C21F3A;--blush:#FBEEF0;--paper:#fff;--line:#F0D9DC;--ink:#1B1214;--soft:#6B565A;--gold:#C9970C;--ok:#1E6B3A;--okbg:#E4F3E9;--warn:#8A5A00;--warnbg:#FFF2D6;--bad:#B3121F;--badbg:#FCE6E8;--blue:#27458F;--bluebg:#E6ECFB;--nav:64px}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html{-webkit-text-size-adjust:100%}
-body{font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--blush);color:var(--ink);min-height:100vh;padding-bottom:calc(var(--nav) + env(safe-area-inset-bottom) + 16px)}
+body{font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#F5E6E8;color:var(--ink);min-height:100vh;padding-bottom:calc(var(--nav) + env(safe-area-inset-bottom) + 16px)}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none;touch-action:manipulation}
 button:disabled{opacity:.5;cursor:default}
 .hdr{position:sticky;top:0;z-index:30;background:var(--crimson);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;display:flex;align-items:center;gap:10px}
-.brand{font-weight:800;font-size:20px;letter-spacing:-.02em;line-height:1.1}.brand i{font-style:normal;color:#F5BFC7}.brand small{display:block;font-size:12px;font-weight:500;opacity:.8;letter-spacing:0}
+.brand{white-space:nowrap;font-weight:800;font-size:20px;letter-spacing:-.02em;line-height:1.1}.brand i{font-style:normal;color:#F5BFC7}.brand small{display:block;font-size:12px;font-weight:500;opacity:.8;letter-spacing:0}
 .hdr .sp{flex:1}
-.hbtn{color:#fff;border:1.5px solid rgba(255,255,255,.5);border-radius:999px;padding:0 14px;min-height:38px;font-size:14px;font-weight:600;display:inline-flex;align-items:center;text-decoration:none}
+.hbtn{white-space:nowrap;color:#fff;border:1.5px solid rgba(255,255,255,.5);border-radius:999px;padding:0 14px;min-height:38px;font-size:14px;font-weight:600;display:inline-flex;align-items:center;text-decoration:none}
 .hbtn:hover{background:rgba(255,255,255,.12)}
 .wrap{max-width:980px;margin:0 auto;padding:14px 14px 0}
 .card{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:18px}
@@ -130,20 +130,88 @@ dialog h2{font-size:21px;letter-spacing:-.01em;margin-bottom:2px}
   .stat{flex:1 1 150px}
   .podium{max-width:640px;margin-left:auto;margin-right:auto}
 }
+
+/* dashboard */
+.dhead{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap;margin-bottom:14px}
+.dhead h1{font-size:24px;letter-spacing:-.025em;line-height:1.15}.dhead p{color:var(--soft);font-size:14px;margin-top:2px}
+.dact{display:flex;gap:8px}
+.kpis{display:flex;gap:10px;overflow-x:auto;margin:0 -14px 14px;padding:2px 14px 4px;scrollbar-width:none}.kpis::-webkit-scrollbar{display:none}
+.kpi{flex:0 0 auto;min-width:132px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:14px 16px;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+.kpi span{font-size:13px;color:var(--soft)}.kpi b{font-size:30px;letter-spacing:-.03em;line-height:1}
+.kpi.hot{background:var(--crimson);border-color:var(--crimson);color:#fff}.kpi.hot span{color:#F5BFC7}
+.kpi small{font-size:12px;color:var(--soft)}.kpi.hot small{color:#F5BFC7}
+.card2{background:#fff;border-radius:24px;padding:16px;margin-bottom:12px;border:1px solid var(--line)}
+.phead{flex-wrap:wrap;display:flex;justify-content:space-between;gap:10px;align-items:flex-start;margin-bottom:12px}
+.phead h2{font-size:18px;letter-spacing:-.01em}.phead p{font-size:13px;color:var(--soft)}
+.lnk{font-size:13.5px;font-weight:700;color:var(--crimson);min-height:36px;padding:0 4px;white-space:nowrap}
+.pills{display:flex;background:var(--blush);border-radius:999px;padding:3px}
+.pills button{min-height:34px;padding:0 13px;border-radius:999px;font-size:13px;font-weight:700;color:var(--soft)}.pills button.on{background:var(--ink);color:#fff}
+.pipe{display:flex;gap:10px;overflow-x:auto;margin:0 -4px;padding:2px 4px;scrollbar-width:none}.pipe::-webkit-scrollbar{display:none}
+.stg{flex:1 0 150px;background:var(--blush);border-radius:22px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.stg .tag{align-self:flex-start;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:#fff;display:flex;gap:6px;align-items:center}
+.stg .tag i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.stg .pc{font-size:12px;color:var(--soft);margin-left:auto}
+.bar{height:74px;display:flex;align-items:flex-end}.bar div{width:100%;border-radius:10px;border:1.5px solid #D8B3B9;background:repeating-linear-gradient(135deg,transparent 0 5px,#E8C9CD 5px 6px);min-height:10px}
+.stg.last .bar div{background:var(--crimson);border-color:var(--crimson)}
+.stg b{font-size:34px;letter-spacing:-.03em;line-height:1}.stg b small{font-size:13px;font-weight:500;color:var(--soft);letter-spacing:0;margin-left:5px}
+.dgrid{display:grid;gap:0;grid-template-columns:minmax(0,1fr)}.dcol{min-width:0}
+.dr{display:flex;align-items:center;gap:12px;padding:12px;border-radius:18px;background:var(--blush);margin-bottom:8px}
+.dr .av{width:42px;height:42px;flex:none;border-radius:50%;background:#fff;color:var(--crimson);font-weight:800;display:flex;align-items:center;justify-content:center}
+.dr .tx{flex:1;min-width:0}.dr .tx b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dr .tx span{display:block;font-size:12.5px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dr .rt{text-align:right;flex:none}.dr .rt b{display:block;font-size:15px;color:var(--crimson)}
+.dr .b{min-height:38px;padding:0 14px;border-radius:999px;font-size:13.5px}
+.dr .n{margin-left:auto;font-weight:800;font-size:16px}
+.dr.ok .n{color:var(--ok)}.dr.warn .n{color:var(--warn)}
+.dempty{color:var(--soft);font-size:14px;padding:14px 4px;text-align:center}
+.sbrand,.sfoot{display:none}
+@media(min-width:900px){
+  body.in{background:#EFE4E2;padding:16px 18px 24px 276px}
+  body.in .hdr{display:none}
+  body.in .wrap{max-width:1280px;margin:0;padding:0}
+  body.in .nav{position:fixed;left:16px;top:16px;bottom:16px;width:244px;margin:0;max-width:none;flex-direction:column;align-items:stretch;gap:4px;background:#fff;border:0;border-radius:28px;padding:18px 14px;box-shadow:none}
+  body.in .nav button{flex:none;min-height:48px;flex-direction:row;justify-content:flex-start;gap:12px;padding:0 16px;border-radius:999px;background:none;border:0;font-size:15px;color:var(--ink)}
+  body.in .nav button:hover{background:var(--blush)}
+  body.in .nav button.on{background:var(--ink);color:#fff}
+  body.in .nav button.on .dot{background:#fff;color:var(--ink)}
+  body.in .dot{position:static;margin-left:auto}
+  .sbrand{display:flex;align-items:center;gap:10px;padding:2px 8px 16px}
+  .sbrand .logo{width:40px;height:40px;border-radius:14px;background:var(--crimson);color:#fff;font-weight:800;font-size:20px;display:flex;align-items:center;justify-content:center}
+  .sbrand b{font-size:18px;letter-spacing:-.02em}.sbrand small{color:var(--soft);font-size:12px;margin-left:-4px;align-self:flex-end;padding-bottom:3px}
+  .sfoot{display:flex;flex-direction:column;gap:6px;margin-top:auto}
+  body.in .nav .scard{background:var(--crimson);color:#fff;border-radius:22px;padding:14px 16px;flex-direction:column;align-items:flex-start;gap:2px;min-height:0;text-align:left;justify-content:flex-start}
+  body.in .nav .scard:hover{background:var(--deep)}
+  .scard span{font-size:13px;color:#F5BFC7;font-weight:600}.scard b{font-size:30px;letter-spacing:-.03em;line-height:1.1}.scard em{font-style:normal;font-size:13px;font-weight:700}
+  body.in .nav .sl{min-height:42px;justify-content:flex-start;padding:0 16px;font-size:14px;color:var(--soft);text-decoration:none;display:flex;align-items:center;border-radius:999px;font-weight:600}
+  body.in .nav .sl:hover{background:var(--blush)}
+  .dhead h1{font-size:34px}
+  .kpis{display:grid;grid-template-columns:repeat(6,1fr);margin:0 0 14px;padding:0;overflow:visible}
+  .kpi{min-width:0;min-height:112px}
+  .dgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
+  .dgrid .card2{margin-bottom:0}.dcol{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+  .stg{flex:1 1 0}
+  body.in .stats{margin:0 0 14px;padding:0;flex-wrap:wrap}
+  body.in .o,body.in .lb,body.in .rv,body.in .pod{border:0}
+  body.in .card,body.in .card2{border:0}
+  body.in #olist,body.in #clist,body.in #rlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:0 14px;align-items:start}
+}
+@media(min-width:900px) and (max-width:1250px){.kpis{grid-template-columns:repeat(3,1fr)}.dgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.dcol{grid-column:1/-1;grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
 <header class="hdr">
   <div class="brand">Nova Skin<i>.</i><small>Admin</small></div>
   <div class="sp"></div>
-  <a class="hbtn" id="sheetLink" target="_blank" rel="noopener" hidden>Reviews sheet</a>
+  <a class="hbtn" id="sheetLink" target="_blank" rel="noopener" hidden>Sheet</a>
   <button class="hbtn" id="logout" hidden>Log out</button>
 </header>
 
 <div id="nav" class="nav" hidden>
-  <button data-tab="orders" class="on"><svg viewBox="0 0 24 24"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>Orders<span class="dot" id="dOrders" hidden></span></button>
+  <div class="sbrand"><span class="logo">N</span><b>Nova Skin</b><small>Admin</small></div>
+  <button data-tab="dash" class="on"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>Home</button>
+  <button data-tab="orders"><svg viewBox="0 0 24 24"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>Orders<span class="dot" id="dOrders" hidden></span></button>
   <button data-tab="creators"><svg viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0V4z"/><path d="M8 6H5v1a3 3 0 0 0 3 3M16 6h3v1a3 3 0 0 1-3 3"/><path d="M12 13v4M8 20h8M10 17h4"/></svg>Creators</button>
   <button data-tab="reviews"><svg viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 17l-5.2 2.7 1-5.9L3.5 9.7l5.9-.8L12 3.5z"/></svg>Reviews<span class="dot" id="dRev" hidden></span></button>
+  <div class="sfoot"><button class="scard" data-go="reviews"><span>Reviews waiting</span><b id="sRev">–</b><em>Open reviews →</em></button><a class="sl" id="sheetLink2" target="_blank" rel="noopener" hidden>Reviews sheet ↗</a><button class="sl" id="logout2">Log out</button></div>
 </div>
 
 <main class="wrap">
@@ -159,7 +227,22 @@ dialog h2{font-size:21px;letter-spacing:-.01em;margin-bottom:2px}
   </section>
 
   <section id="panel" hidden>
-    <div id="tab-orders">
+    <div id="tab-dash">
+      <div class="dhead"><div><h1 id="greet">Good morning</h1><p id="dsub"></p></div><div class="dact"><button class="b b-line sm" id="drefresh">Refresh</button><button class="b b-main sm" data-go="orders">View orders</button></div></div>
+      <div class="kpis" id="kpis"></div>
+      <section class="card2">
+        <div class="phead"><div><h2>Order pipeline</h2><p>From new order to bonus paid · all creators</p></div><div class="pills" id="pers"></div></div>
+        <div class="pipe" id="pipe"></div>
+      </section>
+      <div class="dgrid">
+        <section class="card2"><div class="phead"><h2>Orders to approve</h2><button class="lnk" data-go="orders">All orders ›</button></div><div id="dOrd"></div></section>
+        <section class="card2"><div class="phead"><div><h2>Reviews to check</h2><p>Held until you decide</p></div><button class="lnk" data-go="reviews">All reviews ›</button></div><div id="dRevs"></div></section>
+        <div class="dcol"><section class="card2"><div class="phead"><h2>Top creators</h2><button class="lnk" data-go="creators">Leaderboard ›</button></div><div id="dTop"></div></section>
+        <section class="card2"><div class="phead"><h2>Needs attention</h2></div><div id="dAtt"></div></section></div>
+      </div>
+    </div>
+
+    <div id="tab-orders" hidden>
       <div class="stats" id="ostats"></div>
       <div class="seg" id="ofilter"></div>
       <div class="tools"><input class="in" type="search" id="oq" placeholder="Search order no., name, phone, city, code"><label class="chk"><input type="checkbox" id="tst"> Test orders</label><button class="b b-line sm" id="orefresh">Refresh</button></div>
@@ -257,7 +340,7 @@ var PRODUCT_NAMES = { p1: 'Brightening Face Wash', p2: 'Anti-Acne Serum', p5: 'V
   }
 
   /* ── login / logout ── */
-  function show(on) { $('#login').hidden = on; $('#panel').hidden = !on; $('#nav').hidden = !on; $('#logout').hidden = !on; }
+  function show(on) { document.body.classList.toggle('in', on); $('#login').hidden = on; $('#panel').hidden = !on; $('#nav').hidden = !on; $('#logout').hidden = !on; }
   function logout() { token = refresh = null; reviews = null; try { sessionStorage.removeItem('nova.admin'); } catch (e) {} show(false); }
   function enter() { return api('/rest/v1/rpc/admin_check', { method: 'POST', body: '{}' }).then(function (ok) { if (ok !== true) { logout(); throw new Error('This login is not an admin account.'); } show(true); loadReviews(); return loadAll(); }); }
   $('#loginForm').addEventListener('submit', function (e) {
@@ -272,12 +355,15 @@ var PRODUCT_NAMES = { p1: 'Brightening Face Wash', p2: 'Anti-Acne Serum', p5: 'V
         return enter().catch(function (e2) { err.textContent = say(e2); });
       }).catch(function () { err.textContent = 'Could not connect. Check your internet and try again.'; });
   });
-  $('#logout').addEventListener('click', logout);
-  $('#nav').addEventListener('click', function (e) {
-    var b = e.target.closest('[data-tab]'); if (!b) return;
-    $$('#nav button').forEach(function (x) { x.classList.toggle('on', x === b); });
-    ['orders', 'creators', 'reviews'].forEach(function (t) { $('#tab-' + t).hidden = b.dataset.tab !== t; });
+  $('#logout').addEventListener('click', logout); $('#logout2').addEventListener('click', logout);
+  function go(t) {
+    $$('#nav [data-tab]').forEach(function (x) { x.classList.toggle('on', x.dataset.tab === t); });
+    ['dash', 'orders', 'creators', 'reviews'].forEach(function (k) { $('#tab-' + k).hidden = t !== k; });
     window.scrollTo(0, 0);
+  }
+  $('#nav').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-tab]'); if (b) { go(b.dataset.tab); return; }
+    var g = e.target.closest('[data-go]'); if (g) go(g.dataset.go);
   });
 
   function loadAll() { return Promise.all([loadBoard(), loadOrders()]); }
@@ -303,6 +389,7 @@ var PRODUCT_NAMES = { p1: 'Brightening Face Wash', p2: 'Anti-Acne Serum', p5: 'V
       if (oFilter !== 'all' && o.status !== oFilter) return false;
       return !q || [o.order_no, o.customer_name, o.customer_phone, o.customer_city, o.creator_code].join(' ').toLowerCase().indexOf(q) > -1;
     });
+    drawDash();
     $('#olist').innerHTML = list.length ? list.map(orderCard).join('') : '<p class="empty"><b>' + (orders.length ? 'Nothing here' : 'No orders yet') + '</b>' + (oFilter === 'pending' && orders.length ? 'You are all caught up.' : 'New orders show up here.') + '</p>';
   }
   function orderCard(o) {
@@ -369,6 +456,7 @@ var PRODUCT_NAMES = { p1: 'Brightening Face Wash', p2: 'Anti-Acne Serum', p5: 'V
     var sum = function (k) { return board.reduce(function (a, c) { return a + Number(c[k] || 0); }, 0); };
     $('#cstats').innerHTML = '<div class="stat"><b>' + rs(sum('approved_bonus')) + '</b><span>to pay creators</span></div><div class="stat"><b>' + rs(sum('paid_bonus')) + '</b><span>paid out</span></div><div class="stat"><b>' + rs(sum('pending_bonus')) + '</b><span>on pending orders</span></div><div class="stat"><b>' + rs(sum('sales')) + '</b><span>approved sales</span></div>';
     var top = board.filter(function (c) { return Number(c.earned) > 0; }).slice(0, 3);
+    drawDash();
     $('#podium').hidden = !top.length;
     $('#podium').innerHTML = [1, 0, 2].filter(function (i) { return top[i]; }).map(function (i) {
       var c = top[i];
@@ -426,7 +514,7 @@ var PRODUCT_NAMES = { p1: 'Brightening Face Wash', p2: 'Anti-Acne Serum', p5: 'V
     return rev({ action: 'admin_list' }).then(function (b) { reviews = b.reviews || []; drawReviews(); }).catch(function (e) { reviews = null; reviewsErr = say(e); drawReviews(); });
   }
   function drawReviews() {
-    var info = $('#rinfo');
+    var info = $('#rinfo'); drawDash();
     if (!reviews) {
       $('#rfilter').innerHTML = ''; badge('#dRev', 0); info.textContent = '';
       $('#rlist').innerHTML = reviewsErr === 'OLD' ? '<div class="help"><b>One update needed.</b><br>Your Google Sheet script is the old version. Open it (Extensions → Apps Script), paste the new <b>Code.gs</b>, then Deploy → Manage deployments → pencil → New version → Deploy. After that, reviews can be managed here.</div>'
@@ -473,8 +561,60 @@ var PRODUCT_NAMES = { p1: 'Brightening Face Wash', p2: 'Anti-Acne Serum', p5: 'V
   });
   $('#rlist').addEventListener('change', function (e) { var s = e.target.closest('[data-w]'); if (s) setReview(s.getAttribute('data-w'), { where: s.value }, 'Saved'); });
 
+
+  /* ══════════ DASHBOARD ══════════ */
+  var per = 30;
+  function drawDash() {
+    var real = orders.filter(function (o) { return !o.is_test; });
+    var h = new Date().getHours();
+    $('#greet').textContent = (h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening') + ', Dr. Tehreem';
+    $('#dsub').textContent = new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
+    var held = reviews ? reviews.filter(function (r) { return r.status === 'held'; }) : null;
+    var pend = real.filter(function (o) { return o.status === 'pending'; });
+    var P = real.filter(function (o) { return (Date.now() - new Date(o.created_at).getTime()) / 864e5 <= per; });
+    var ap = P.filter(function (o) { return o.status === 'approved'; });
+    var today = real.filter(function (o) { return new Date(o.created_at).toDateString() === new Date().toDateString(); }).length;
+    var toPay = board.reduce(function (a, c) { return a + Number(c.approved_bonus || 0); }, 0);
+    var lbl = per === 30 ? '30 days' : per === 90 ? 'quarter' : 'year';
+    $('#kpis').innerHTML =
+      '<div class="kpi"><span>Orders to approve</span><b>' + pend.length + '</b></div>' +
+      '<div class="kpi"><span>Orders today</span><b>' + today + '</b></div>' +
+      '<div class="kpi"><span>Approved</span><b>' + ap.length + '</b><small>last ' + lbl + '</small></div>' +
+      '<div class="kpi"><span>Approved sales</span><b>' + rs(ap.reduce(function (a, o) { return a + o.total; }, 0)).replace('Rs ', '') + '</b><small>Rs · last ' + lbl + '</small></div>' +
+      '<div class="kpi"><span>Bonus to pay</span><b>' + rs(toPay).replace('Rs ', '') + '</b><small>Rs · creators</small></div>' +
+      '<button class="kpi hot" data-go="reviews" style="text-align:left"><span>Reviews waiting</span><b>' + (held ? held.length : '–') + '</b><small>tap to review</small></button>';
+    $('#sRev').textContent = held ? held.length : '–';
+    $('#pers').innerHTML = [[30, '30 days'], [90, 'Quarter'], [365, 'Year']].map(function (x) { return '<button data-per="' + x[0] + '" class="' + (per === x[0] ? 'on' : '') + '">' + x[1] + '</button>'; }).join('');
+    var withC = P.filter(function (o) { return o.creator_id; }), apC = ap.filter(function (o) { return o.creator_id; }), paid = apC.filter(function (o) { return o.commission_paid; });
+    var rej = P.filter(function (o) { return o.status === 'rejected'; });
+    var pc = function (n, d) { return d ? Math.round(n / d * 100) + '%' : '–'; };
+    var stages = [['Placed', P.length, '', '#1B1214', 'orders'], ['Approved', ap.length, pc(ap.length, P.length), '#1E6B3A', 'orders'], ['Creator orders', withC.length, pc(withC.length, P.length), '#C21F3A', 'orders'], ['Bonus paid', paid.length, pc(paid.length, apC.length), '#27458F', 'creators'], ['Rejected', rej.length, pc(rej.length, P.length), '#B3121F', 'orders']];
+    var mx = Math.max.apply(null, stages.map(function (x) { return x[1]; }).concat([1]));
+    $('#pipe').innerHTML = stages.map(function (x, i) { return '<div class="stg' + (i === 1 ? ' last' : '') + '"><span class="tag"><i style="background:' + x[3] + '"></i>' + x[0] + '<span class="pc">' + x[2] + '</span></span><div class="bar"><div style="height:' + Math.max(10, Math.round(x[1] / mx * 74)) + 'px"></div></div><b>' + x[1] + '<small>orders</small></b></div>'; }).join('');
+    $('#dOrd').innerHTML = pend.length ? pend.slice(0, 4).map(function (o) {
+      return '<div class="dr"><div class="av">' + esc((o.customer_name || '?').charAt(0).toUpperCase()) + '</div><div class="tx"><b>' + esc(o.customer_name) + '</b><span>' + rs(o.total) + ' · ' + esc(o.customer_city) + ' · ' + esc(ago(o.created_at)) + '</span></div><button class="b b-ok" data-a="approve" data-id="' + o.id + '">Approve</button></div>';
+    }).join('') + (pend.length > 4 ? '<div class="dempty">+ ' + (pend.length - 4) + ' more</div>' : '') : '<p class="dempty">You are all caught up. 🎉</p>';
+    $('#dRevs').innerHTML = held === null ? '<p class="dempty">Reviews load in a moment…</p>' : held.length ? held.slice(0, 3).map(function (r) {
+      return '<div class="dr"><div class="av">' + esc((r.name || '?').charAt(0).toUpperCase()) + '</div><div class="tx"><b>' + esc(r.name) + ' · ' + r.rating + '★</b><span>' + esc(r.text) + '</span></div><button class="b b-line" data-go="reviews">Review</button></div>';
+    }).join('') : '<p class="dempty">Nothing waiting. 🎉</p>';
+    var top = board.filter(function (c) { return Number(c.earned) > 0; }).slice(0, 3);
+    $('#dTop').innerHTML = top.length ? top.map(function (c, i) { return '<div class="dr"><div class="av">' + (i + 1) + '</div><div class="tx"><b>' + esc(c.name) + '</b><span>' + esc(c.code) + ' · ' + Number(c.approved_orders) + ' approved</span></div><div class="rt"><b>' + rs(c.earned) + '</b></div></div>'; }).join('') : '<p class="dempty">No approved creator orders yet.</p>';
+    var late = pend.filter(function (o) { return Date.now() - new Date(o.created_at).getTime() > 864e5; }).length;
+    var noMail = board.filter(function (c) { return !c.email && c.active; }).length;
+    var zero = board.filter(function (c) { return Number(c.rate) === 0 && c.active; }).length;
+    var phw = reviews ? reviews.filter(function (r) { return r.photos && r.photos.length && !r.photosShown; }).length : 0;
+    var rows = [[late, 'orders waiting over 24 hours', 'orders'], [noMail, 'creators without a login email', 'creators'], [zero, 'creators with a 0% bonus', 'creators'], [phw, 'reviews with photos not shown yet', 'reviews']].filter(function (x) { return x[0] > 0; });
+    $('#dAtt').innerHTML = rows.length ? rows.map(function (x) { return '<button class="dr warn" data-go="' + x[2] + '" style="width:100%;text-align:left"><div class="tx"><b>' + x[1] + '</b></div><span class="n">' + x[0] + '</span></button>'; }).join('') : '<div class="dr ok"><div class="tx"><b>All clear</b></div><span class="n">✓</span></div>';
+  }
+  $('#tab-dash').addEventListener('click', function (e) {
+    var p = e.target.closest('[data-per]'); if (p) { per = Number(p.dataset.per); drawDash(); return; }
+    var a = e.target.closest('button[data-a="approve"]');
+    if (a) { var id = Number(a.dataset.id), o = orders.filter(function (x) { return x.id === id; })[0]; if (o) { a.disabled = true; setOrder(id, { status: 'approved' }, 'Approved ' + o.order_no); } }
+  });
+  $('#drefresh').addEventListener('click', function () { loadAll(); loadReviews(); });
+
   $('#foot').textContent = 'Bonus = the creator’s % of an order’s goods value (items after discounts, without delivery), fixed at their rate when you approve the order.';
-  if (SHEET_URL) { var s = $('#sheetLink'); s.href = SHEET_URL; s.hidden = false; }
+  if (SHEET_URL) { var s = $('#sheetLink'); s.href = SHEET_URL; s.hidden = false; var s2 = $('#sheetLink2'); s2.href = SHEET_URL; s2.hidden = false; }
   try { var saved = JSON.parse(sessionStorage.getItem('nova.admin') || 'null'); if (saved && saved.t) { token = saved.t; refresh = saved.r; enter().catch(function () { logout(); }); } } catch (e) {}
 })();
 </script>
