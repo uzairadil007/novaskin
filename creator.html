@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Nova Skin · Creator panel</title>
+<style>
+:root{--crimson:#710014;--deep:#52000E;--blush:#FDEEEF;--line:#F2D6D9;--ink:#1B1214;--soft:#5A464A;--ok:#1E6B3A;--okbg:#E6F4EA;--warn:#8A5A00;--warnbg:#FFF4DB;--badbg:#FBE4E4}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--blush);color:var(--ink);min-height:100vh}
+header{background:var(--crimson);color:#fff;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+header b{font-size:20px;letter-spacing:-.02em}header b i{font-style:normal;color:#F5BFC7}
+header small{opacity:.85;display:block;font-size:13px;line-height:1.2}
+button{font:inherit;cursor:pointer;border:0;border-radius:999px;padding:10px 18px;font-weight:600}
+.btn{background:var(--crimson);color:#fff}.btn:hover{background:var(--deep)}
+.ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.55);padding:7px 14px;font-size:14px}
+.line{background:#fff;color:var(--ink);border:1.5px solid var(--line);padding:7px 14px;font-size:14px}
+main{max-width:760px;margin:0 auto;padding:20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 10px 30px -22px rgba(82,0,14,.5)}
+#login{max-width:420px;margin:50px auto}
+#login h1{font-size:24px;margin-bottom:4px}#login p{color:var(--soft);margin-bottom:14px;font-size:15px}
+label{display:block;font-weight:600;font-size:14px;margin:12px 0 4px}
+input{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;font:inherit}
+input:focus{outline:2px solid var(--crimson);border-color:var(--crimson)}
+.err{color:#b00020;font-size:14px;margin-top:10px;min-height:20px}
+h2{font-size:22px;letter-spacing:-.01em}
+.sub{color:var(--soft);font-size:15px;margin-top:2px}
+.share{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:14px 0 4px}
+.code{background:var(--blush);border:1.5px dashed var(--crimson);color:var(--crimson);font-weight:800;letter-spacing:.06em;padding:6px 14px;border-radius:12px}
+.link{font-size:13px;color:var(--soft);word-break:break-all}
+.news{background:var(--okbg);color:var(--ok);border-radius:14px;padding:12px 16px;margin:16px 0;font-weight:600}
+.paused{background:var(--warnbg);color:var(--warn);border-radius:14px;padding:12px 16px;margin:16px 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:16px 0}
+.c{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.c span{font-size:13px;color:var(--soft);display:block}.c b{display:block;font-size:28px;line-height:1.15;margin-top:2px}
+.c small{font-size:12.5px;color:var(--soft)}
+.c.ap b{color:var(--ok)}.c.pe b{color:var(--warn)}.c.pd b{color:#27458F}
+h3{font-size:17px;margin:22px 0 10px}
+.o{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin-bottom:10px;display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center}
+.o .n{font-weight:700}.o .m{font-size:13px;color:var(--soft)}.o .b{text-align:right;font-weight:800;font-size:18px}
+.badge{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;margin-top:2px}
+.s-pending{background:var(--warnbg);color:var(--warn)}.s-approved{background:var(--okbg);color:var(--ok)}.s-rejected{background:var(--badbg);color:var(--crimson)}.s-paid{background:#E5ECFB;color:#27458F}
+.empty{text-align:center;color:var(--soft);padding:30px 10px}
+.note{font-size:13px;color:var(--soft);margin:16px 0;text-align:center}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:11px 20px;border-radius:999px;font-size:14px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header>
+  <div><b>Nova Skin<i>.</i></b><small>Creator panel</small></div>
+  <button class="ghost" id="logout" hidden>Log out</button>
+</header>
+<main>
+  <section class="card" id="login">
+    <h1>Creator login</h1>
+    <p>Log in to see your orders and your bonus.</p>
+    <form id="loginForm">
+      <label for="em">Email</label><input type="email" id="em" autocomplete="username" required>
+      <label for="pw">Password</label><input type="password" id="pw" autocomplete="current-password" required>
+      <p class="err" id="loginErr" role="alert"></p>
+      <button class="btn" type="submit" style="width:100%;margin-top:6px">Log in</button>
+    </form>
+    <p style="margin-top:14px;font-size:13px">No login yet, or forgot your password? Message the Nova Skin team.</p>
+  </section>
+  <section id="panel" hidden></section>
+</main>
+
+<script>
+/* ── Settings (Claude fills these in; the anon key is meant to be public) ── */
+var SUPABASE_URL = 'https://dhuheeefvcjdmsbclxnq.supabase.co';
+var SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRodWhlZWVmdmNqZG1zYmNseG5xIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg4NjMzNDAsImV4cCI6MjExNDQzOTM0MH0.pG1zgAnLyZYPYFTGflRt_gpRcpTjN7wuYemIgo3TZgM';
+var SHOP_URL = 'https://novaskinofficial.com';
+
+(function () {
+  var $ = function (s) { return document.querySelector(s); };
+  var token = null, refresh = null;
+  function esc(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function rs(n) { return 'Rs ' + Math.round(Number(n) || 0).toLocaleString('en-PK'); }
+  function day(t) { return new Date(t).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }); }
+  function toast(m) { var t = document.createElement('div'); t.className = 'toast'; t.textContent = m; document.body.appendChild(t); setTimeout(function () { t.remove(); }, 2600); }
+  function keep(b) { token = b.access_token; refresh = b.refresh_token || refresh; try { localStorage.setItem('nova.creator', JSON.stringify({ r: refresh })); } catch (e) {} }
+  function renew() {
+    if (!refresh) return Promise.resolve(false);
+    return window.fetch(SUPABASE_URL + '/auth/v1/token?grant_type=refresh_token', { method: 'POST', headers: { apikey: SUPABASE_ANON_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ refresh_token: refresh }) })
+      .then(function (r) { return r.ok ? r.json() : null; }).then(function (b) { if (!b || !b.access_token) return false; keep(b); return true; }, function () { return false; });
+  }
+  function dashboard(again) {
+    return window.fetch(SUPABASE_URL + '/rest/v1/rpc/creator_dashboard', { method: 'POST', headers: { apikey: SUPABASE_ANON_KEY, Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' }, body: '{}' })
+      .then(function (r) {
+        if (r.status === 401 && !again) return renew().then(function (ok) { if (ok) return dashboard(true); logout(); throw new Error('Please log in again.'); });
+        if (!r.ok) throw new Error('Could not load your figures. Please try again.');
+        return r.json();
+      });
+  }
+  function logout() { token = refresh = null; try { localStorage.removeItem('nova.creator'); } catch (e) {} $('#login').hidden = false; $('#panel').hidden = true; $('#logout').hidden = true; }
+  function status(o) {
+    if (o.status === 'rejected') return ['rejected', 'Not approved'];
+    if (o.status === 'pending') return ['pending', 'Awaiting approval'];
+    return o.commission_paid ? ['paid', 'Paid'] : ['approved', 'Approved ✓'];
+  }
+  function draw(d) {
+    $('#login').hidden = true; $('#panel').hidden = false; $('#logout').hidden = false;
+    var p = $('#panel');
+    if (!d.found) { p.innerHTML = '<div class="card"><h2>Almost there</h2><p class="sub">This login is not linked to a creator code yet. Please message the Nova Skin team and we will connect it.</p></div>'; return; }
+    var t = d.totals, link = SHOP_URL + '/?ref=' + encodeURIComponent(d.code);
+    var seenKey = 'nova.creator.seen.' + d.code, seen = null;
+    try { seen = localStorage.getItem(seenKey); } catch (e) {}
+    var fresh = seen ? d.orders.filter(function (o) { return o.status === 'approved' && o.approved_at && new Date(o.approved_at) > new Date(seen); }) : [];
+    var freshSum = fresh.reduce(function (a, o) { return a + Number(o.bonus); }, 0);
+    p.innerHTML =
+      '<div class="card"><h2>Hello, ' + esc(d.name) + '</h2><p class="sub">You earn <b>' + Number(d.rate) + '%</b> of the value of every order placed with your code, once Nova Skin approves it.</p>' +
+      '<div class="share"><span class="code">' + esc(d.code) + '</span><button class="line" id="cp">Copy your link</button></div><div class="link">' + esc(link) + '</div></div>' +
+      (d.active ? '' : '<div class="paused">Your code is paused right now, so new orders will not be linked to you. Message the Nova Skin team if this is a surprise.</div>') +
+      (fresh.length ? '<div class="news">🎉 ' + fresh.length + (fresh.length === 1 ? ' order was' : ' orders were') + ' approved since your last visit: ' + rs(freshSum) + ' added to your approved bonus.</div>' : '') +
+      '<div class="cards"><div class="c ap"><span>Approved bonus</span><b>' + rs(t.approved_bonus) + '</b><small>approved, waiting to be paid to you</small></div>' +
+      '<div class="c pe"><span>Awaiting approval</span><b>' + rs(t.pending_bonus) + '</b><small>' + Number(t.pending_orders) + ' order' + (Number(t.pending_orders) === 1 ? '' : 's') + ' being checked (an estimate)</small></div>' +
+      '<div class="c pd"><span>Paid to you</span><b>' + rs(t.paid_bonus) + '</b><small>already sent</small></div></div>' +
+      '<div class="card" style="padding:14px 20px"><b>' + Number(t.approved_orders) + '</b> approved · <b>' + Number(t.orders) + '</b> in total · <b>' + rs(t.sales) + '</b> sales through your code</div>' +
+      '<h3>Your orders</h3>' + (d.orders.length ? d.orders.map(function (o) {
+        var s = status(o);
+        return '<div class="o"><div><div class="n">' + esc(o.order_no) + '</div><div class="m">' + esc(day(o.created_at)) + ' · order value ' + rs(o.goods) + '</div><div class="m">' + esc(o.items || '') + '</div></div>' +
+          '<div class="b">' + (o.status === 'rejected' ? '—' : rs(o.bonus)) + '<br><span class="badge s-' + s[0] + '">' + s[1] + '</span></div></div>';
+      }).join('') : '<p class="empty">No orders with your code yet. Share your link and they will show up here.</p>') +
+      '<p class="note">Order value means the items after discounts, without delivery. Customer details are never shown here.</p>';
+    var cp = $('#cp'); if (cp) cp.addEventListener('click', function () { (navigator.clipboard ? navigator.clipboard.writeText(link) : Promise.reject()).then(function () { toast('Link copied'); }, function () { toast('Press and hold the link to copy it'); }); });
+    try { localStorage.setItem(seenKey, new Date().toISOString()); } catch (e) {}
+  }
+  function open() {
+    return dashboard().then(draw).catch(function (e) { var er = $('#loginErr'); er.textContent = e.message || 'Something went wrong.'; });
+  }
+  $('#loginForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var err = $('#loginErr'); err.textContent = '';
+    if (!SUPABASE_URL || !SUPABASE_ANON_KEY) { err.textContent = 'This panel is not connected yet.'; return; }
+    window.fetch(SUPABASE_URL + '/auth/v1/token?grant_type=password', { method: 'POST', headers: { apikey: SUPABASE_ANON_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ email: $('#em').value.trim(), password: $('#pw').value }) })
+      .then(function (r) { return r.json().then(function (b) { return { ok: r.ok, b: b }; }); })
+      .then(function (x) {
+        if (!x.ok || !x.b.access_token) { err.textContent = 'Wrong email or password.'; return; }
+        keep(x.b); $('#pw').value = ''; return open();
+      }).catch(function () { err.textContent = 'Could not connect. Check your internet and try again.'; });
+  });
+  $('#logout').addEventListener('click', logout);
+  try {
+    var s = JSON.parse(localStorage.getItem('nova.creator') || 'null');
+    if (s && s.r && SUPABASE_URL) { refresh = s.r; renew().then(function (ok) { if (ok) open(); }); }
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>
