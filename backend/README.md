@@ -51,3 +51,20 @@ Changes show on the site within a minute. Updating the script later: **Deploy �
 - The free Supabase plan pauses a project after a week with no activity. If the panels stop loading, open the project and press Restore.
 - Customer details are stored in your Supabase project: keep the admin password strong and private.
 - Going live means publishing `index.html`, `admin.html` and `creator.html` together.
+
+---
+
+## Update: half stars, photos, per-product reviews, review moderation in the admin panel
+
+**You must redeploy the Google script once for this (the site keeps working in the old way until you do).**
+
+1. Open your Google Sheet → Extensions → Apps Script. Replace everything in the script with the new `backend/reviews-google-sheet/Code.gs`, then Save.
+2. Deploy → Manage deployments → pencil (Edit) → Version: **New version** → Deploy. Approve the new permissions when asked (Google Drive, for saving photos, and connecting to an external service, to check your admin login).
+3. Your sheet gets three new columns on its own: **Photos**, **Show photos**, **ID**.
+
+How it now works
+- Customers can give half stars (3.5, 4.5…). 4 stars and above go live automatically; below 4 waits for you.
+- Customers can add up to 3 photos. Photos are saved in your Drive folder "Nova Skin review photos" and stay **hidden until you switch them on** (admin panel → Reviews → Show photos, or set **Show photos** = `yes` in the sheet).
+- **Where** column now means: `all` (home page and the product's window), `site` (home page only), `product` (product window only). Old values `home` and `pNN` are read as `all` and `product`.
+- Every product window shows its own reviews, so someone looking at Acne Removal Face Wash sees only that product's reviews.
+- In `admin.html` the new **Reviews** tab lets you approve, hide, show photos and choose where each review appears, from your phone.
