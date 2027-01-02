@@ -511,7 +511,47 @@ textarea.input{min-height:84px;resize:vertical}
 .stars .st svg{width:16px;height:16px;display:block;fill:none;stroke:var(--gold);stroke-width:1.4;stroke-linejoin:round}
 .stars .st.on svg{fill:var(--gold)}
 .rev-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
-.prod-revs{display:flex;flex-direction:column;gap:14px}.prod-rev{margin:0;padding-top:12px;border-top:1px solid var(--line)}.prod-rev blockquote{margin:6px 0}.prod-rev figcaption{font-size:13px;color:var(--ink-soft,#5A464A)}
+.stars .st{position:relative;display:inline-block}
+.stars .st .hf{position:absolute;left:0;top:0;width:50%;overflow:hidden}
+.stars .st .hf svg{fill:var(--gold);stroke:var(--gold)}
+.rev-filters{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;margin:0 0 22px;padding:2px 0 4px}
+.rev-filters::-webkit-scrollbar{display:none}
+.rev-filters .chip{flex:none;min-height:42px;padding:0 16px;white-space:nowrap}
+.rev-filters .chip i{font-style:normal;opacity:.65;margin-left:6px;font-size:12.5px}
+.rev-ph{display:flex;gap:8px;flex-wrap:wrap}
+.rev-ph .ph{padding:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;width:68px;height:68px;background:var(--line);cursor:zoom-in;flex:none}
+.rev-ph .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.prod-revs{display:flex;flex-direction:column;gap:14px}
+.prod-sum{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--ink-soft)}.prod-sum b{font:300 40px/1 var(--serif);color:var(--ink)}
+.prod-rev{margin:0;padding-top:14px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:8px}.prod-rev blockquote{margin:0}.prod-rev figcaption{font-size:13px;color:var(--ink-soft)}
+.prod-empty{font-size:15px;color:var(--ink-soft)}
+.prod-photos .label{display:block;margin-bottom:8px}
+.sheet-rate{margin:6px 0 0}.sheet-rate button,.card-rate button{display:inline-flex;align-items:center;gap:8px;background:none;border:0;padding:4px 0;font:inherit;font-size:13.5px;color:var(--ink-soft);cursor:pointer}
+.card-rate{margin:4px 0 0;min-height:0}
+.rate-pick{display:flex;align-items:center;gap:2px;margin-top:8px;flex-wrap:wrap}
+.rs{position:relative;width:48px;height:48px;flex:none}
+.rs>svg{width:100%;height:100%;display:block;fill:none;stroke:var(--gold);stroke-width:1.3;stroke-linejoin:round}
+.rs.on>svg{fill:var(--gold)}
+.rs .hf{position:absolute;left:0;top:0;bottom:0;width:50%;overflow:hidden;display:none;pointer-events:none}
+.rs .hf svg{width:48px;height:48px;display:block;fill:var(--gold);stroke:var(--gold);stroke-width:1.3;stroke-linejoin:round}
+.rs.half .hf{display:block}
+.rs label{position:absolute;top:0;bottom:0;width:50%;cursor:pointer;z-index:2;-webkit-tap-highlight-color:transparent}
+.rs label.l{left:0}.rs label.r{right:0}
+.rs input{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px}
+.rs input:focus-visible+label{outline:2px solid var(--green);outline-offset:-2px;border-radius:8px}
+.rate-val{margin-left:10px;font-size:15px;color:var(--ink-soft);min-width:96px}
+.rate-hint{font-size:12.5px;color:var(--ink-mute);margin-top:2px}
+.ph-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px;align-items:center}
+.ph-add{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:72px;padding:0 20px;border:1.5px dashed var(--line-strong);border-radius:16px;background:transparent;font:inherit;font-size:15px;color:var(--ink);cursor:pointer}
+.ph-add:hover{border-color:var(--green)}
+.ph-thumb{position:relative;width:72px;height:72px;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.ph-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.ph-thumb button{position:absolute;top:3px;right:3px;width:26px;height:26px;border:0;border-radius:50%;background:rgba(0,0,0,.65);color:#fff;font-size:16px;line-height:1;cursor:pointer}
+.lb{position:fixed;inset:0;z-index:9999;background:rgba(10,6,7,.92);display:none;align-items:center;justify-content:center;padding:16px}
+.lb.on{display:flex}
+.lb img{max-width:100%;max-height:100%;border-radius:12px;object-fit:contain}
+.lb-x{position:absolute;top:14px;right:14px;width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:26px;cursor:pointer}
+@media (max-width:560px){.rs{width:clamp(40px,12.5vw,52px);height:clamp(40px,12.5vw,52px)}.rs .hf svg{width:clamp(40px,12.5vw,52px);height:clamp(40px,12.5vw,52px)}}
 .rev{margin:0;padding:26px;background:var(--porcelain);border:1px solid var(--line);border-radius:var(--r);display:flex;flex-direction:column;gap:14px}
 .rev blockquote{margin:0;font:300 20px/1.45 var(--serif);color:var(--ink);text-wrap:pretty}
 .rev figcaption{margin-top:auto;font-size:14px;color:var(--ink-soft)}
@@ -1224,7 +1264,7 @@ body{background:#FFFFFF}
           <div>
             <p class="label eyebrow">Reviews</p>
             <h2 id="reviews-title" style="margin-top:22px">In your <em>own words</em></h2>
-            <p class="sub" id="reviewsSub">Real reviews from people who bought from us. Used it? Tell us how it went.</p>
+            <p class="sub" id="reviewsSub">Real reviews from people who bought from us, with their own photos. Used it? Tell us how it went.</p>
           </div>
           <div class="rev-score" id="revScore" hidden></div>
         </div>
@@ -3358,12 +3398,25 @@ function createPricing(STORE, PRODUCTS, BUNDLES, REFERRAL_CODES) {
     return '<details data-t="sheet-section"' + (open ? ' open' : '') + '><summary>' + title + '</summary><div class="acc-body">' + body + '</div></details>';
   }
   function productReviewsHTML(pid) {
-    var list = cleanReviews(pid);
-    if (!list.length) return '';
-    var avg = list.reduce(function (a, r) { return a + r.rating; }, 0) / list.length;
-    return detailsHTML('Reviews (' + list.length + ')', '<div class="prod-revs">' + starsHTML(avg) + list.map(function (r) {
-      return '<figure class="prod-rev">' + starsHTML(r.rating) + '<blockquote>' + esc(r.text) + '</blockquote><figcaption>' + esc(r.name) + (r.city ? ', ' + esc(r.city) : '') + (r.when ? ' · ' + esc(r.when) : '') + '</figcaption></figure>';
-    }).join('') + '</div>', true);
+    var list = cleanReviews(pid), p = productById[pid];
+    var write = '<button class="btn btn-ghost btn-sm" type="button" data-t="prod-write" data-id="' + esc(pid) + '">Write a review</button>';
+    var body;
+    if (!list.length) body = '<div class="prod-revs"><p class="prod-empty">No reviews for ' + esc(p.name) + ' yet. Used it? Be the first to tell others how it went.</p><div>' + write + '</div></div>';
+    else {
+      var avg = avgOf(list), photos = [];
+      list.forEach(function (r) { photos = photos.concat(r.photos); });
+      body = '<div class="prod-revs"><div class="prod-sum"><b class="num">' + (Math.round(avg * 10) / 10).toFixed(1) + '</b>' + starsHTML(avg) + '<span>' + list.length + (list.length === 1 ? ' review' : ' reviews') + '</span></div>' +
+        (photos.length ? '<div class="prod-photos"><p class="label">Customer photos</p>' + photosHTML(photos.slice(0, 8)) + '</div>' : '') +
+        list.slice(0, 30).map(function (r) {
+          return '<figure class="prod-rev">' + starsHTML(r.rating) + '<blockquote>' + esc(r.text) + '</blockquote>' + photosHTML(r.photos) +
+            '<figcaption>' + esc(r.name) + (r.city ? ', ' + esc(r.city) : '') + (r.when ? ' · ' + esc(r.when) : '') + '</figcaption></figure>';
+        }).join('') + '<div>' + write + '</div></div>';
+    }
+    return '<details data-t="sheet-section" id="sheetReviews" open><summary>Reviews' + (list.length ? ' (' + list.length + ')' : '') + '</summary><div class="acc-body">' + body + '</div></details>';
+  }
+  function sheetRatingHTML(pid) {
+    var l = cleanReviews(pid);
+    return l.length ? '<p class="sheet-rate"><button type="button" data-t="sheet-rate-go" aria-label="See the ' + l.length + ' reviews">' + starsHTML(avgOf(l)) + '<span>' + (Math.round(avgOf(l) * 10) / 10).toFixed(1) + ' · ' + l.length + (l.length === 1 ? ' review' : ' reviews') + '</span></button></p>' : '';
   }
   function renderSheet() {
     var p = productById[state.sheet.id], n = PRODUCTS.length, i = PRODUCTS.indexOf(p);
@@ -3381,14 +3434,14 @@ function createPricing(STORE, PRODUCTS, BUNDLES, REFERRAL_CODES) {
       '<button class="icon-btn" type="button" data-t="sheet-next" aria-label="Next product: ' + esc(next.name) + '">' + I.next + '</button></div></div>' +
       '<div class="sheet-main"><button class="icon-btn sheet-close" type="button" data-t="sheet-close" aria-label="Close">' + I.close + '</button>' +
       '<div class="sheet-scroll"><p class="sheet-top"><span class="label">' + esc(p.step) + (p.bestseller ? ' · Bestseller' : '') + '</span><span class="size">' + esc(p.size) + '</span></p>' +
-      '<h2 id="sheetName" data-t="sheet-name">' + esc(p.name) + '</h2>' +
+      '<h2 id="sheetName" data-t="sheet-name">' + esc(p.name) + '</h2>' + sheetRatingHTML(p.id) +
       '<p class="sheet-price num" data-t="sheet-price">' + wasHTML(p) + fmt(p.price) + '</p>' +
       '<p class="sheet-long">' + esc(p.long) + '</p>' +
       '<div class="acc">' +
       detailsHTML('Key ingredients', '<dl>' + p.ingredients.map(function (x) { return '<div><dt>' + esc(x[0]) + '</dt><dd>' + esc(x[1]) + '</dd></div>'; }).join('') + '</dl>', true) +
+      productReviewsHTML(p.id) +
       detailsHTML('How to use', '<ol>' + p.howToUse.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol>') +
       detailsHTML('Precautions', '<ul class="dash">' + p.precautions.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>') +
-      productReviewsHTML(p.id) +
       '</div>' + together + '</div>' +
       '<p class="sheet-saving" id="sheetSaving"></p>' +
       '<div class="sheet-foot"><div class="stepper">' +
@@ -3436,6 +3489,8 @@ function createPricing(STORE, PRODUCTS, BUNDLES, REFERRAL_CODES) {
       announce('Quantity ' + state.sheet.qty + '. ' + $('#sheetSaving').textContent);
     }
     else if (t === 'sheet-add') addToBag(state.sheet.id, state.sheet.qty, overlay.opener);
+    else if (t === 'prod-write') { var wid = el.getAttribute('data-id'); closeOverlay(function () { writeReviewFor(wid); }); }
+    else if (t === 'sheet-rate-go') { var rv = $('#sheetReviews'); if (rv) { rv.open = true; try { rv.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e2) { /* ignore */ } } }
     else if (t === 'sheet-prev' || t === 'sheet-next') {
       var n = PRODUCTS.length, i = PRODUCTS.indexOf(productById[state.sheet.id]);
       var target = PRODUCTS[(i + (t === 'sheet-next' ? 1 : -1) + n) % n];
@@ -3541,6 +3596,7 @@ function createPricing(STORE, PRODUCTS, BUNDLES, REFERRAL_CODES) {
         (p.bestseller ? '<span class="tag' + (p.was ? ' second' : '') + '">Bestseller</span>' : '') + '<span class="view" aria-hidden="true">View details</span></div>' +
         '<div class="card-body"><p class="card-top"><span class="label">' + esc(p.step) + '</span><span class="size">' + esc(p.size) + '</span></p>' +
         '<h3><button type="button" data-t="card-open" data-open="' + p.id + '" aria-haspopup="dialog">' + esc(p.name) + '</button></h3>' +
+        '<p class="card-rate" data-rate-for="' + p.id + '"></p>' +
         '<p class="desc">' + esc(p.short) + '</p>' +
         '<div class="card-foot"><span class="price num" data-t="card-price">' + wasHTML(p) + fmt(p.price) + '</span>' +
         '<button class="add" type="button" data-t="card-add" data-add="' + p.id + '" aria-label="Add to bag: ' + esc(p.name) + '">' + I.plus + 'Add to bag</button></div></div></li>';
@@ -3642,43 +3698,126 @@ function createPricing(STORE, PRODUCTS, BUNDLES, REFERRAL_CODES) {
   /* ───────────── reviews ───────────── */
   var STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.6 5.600 6.100.7-4.500 4.200 1.200 6.100L12 16.800 6.600 19.800l1.200-6.100L3.300 9.500l6.100-.7z"/></svg>';
   function starsHTML(n) {
+    n = Math.round(Number(n) * 2) / 2;
     var h = '';
-    for (var i = 1; i <= 5; i++) h += '<span class="st' + (i <= Math.round(n) ? ' on' : '') + '">' + STAR + '</span>';
-    return '<span class="stars" role="img" aria-label="' + (Math.round(n * 10) / 10) + ' out of 5 stars">' + h + '</span>';
+    for (var i = 1; i <= 5; i++) {
+      var cls = n >= i ? ' on' : (n >= i - 0.5 ? ' half' : '');
+      h += '<span class="st' + cls + '">' + STAR + (cls === ' half' ? '<span class="hf">' + STAR + '</span>' : '') + '</span>';
+    }
+    return '<span class="stars" role="img" aria-label="' + n + ' out of 5 stars">' + h + '</span>';
   }
-  var LIVE_REVIEWS = [];
+  var LIVE_REVIEWS = [], API_V = 1, revFilter = '';
+  var PHOTO_OK = /^https:\/\/(drive\.google\.com\/thumbnail\?id=|lh3\.googleusercontent\.com\/)/;
+  /* scope 'home' = the Reviews section on the page; a product id = that product's own reviews */
   function cleanReviews(scope) {
     scope = scope || 'home';
-    var all = LIVE_REVIEWS.concat(typeof REVIEWS !== 'undefined' && Array.isArray(REVIEWS) ? REVIEWS : []);
-    return all.filter(function (r) {
-      if (!(r && typeof r.text === 'string' && r.text.trim() && r.rating >= 1 && r.rating <= 5 && typeof r.name === 'string' && r.name.trim())) return false;
-      var where = String(r.where || 'home').toLowerCase().split(',');      /* "home", a product id, or both */
-      return where.indexOf(scope) > -1;
-    }).map(function (r) {
-      var prod = r.product && Pricing.item(r.product) ? Pricing.item(r.product).ref.name : '';
-      var d = r.date ? new Date(r.date) : null;
-      return { name: r.name.trim(), city: typeof r.city === 'string' ? r.city.trim() : '', rating: Math.round(r.rating), text: r.text.trim(), product: prod, verified: r.verified === true,
-               when: d && !isNaN(d) ? d.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' }) : '' };
+    var all = LIVE_REVIEWS.concat(typeof REVIEWS !== 'undefined' && Array.isArray(REVIEWS) ? REVIEWS : []), out = [];
+    all.forEach(function (r) {
+      if (!(r && typeof r.text === 'string' && r.text.trim() && typeof r.name === 'string' && r.name.trim())) return;
+      var rating = Math.round(Number(r.rating) * 2) / 2;
+      if (!(rating >= 0.5 && rating <= 5)) return;
+      var w = String(r.where || 'all').toLowerCase().replace(/\s+/g, ''), pid = typeof r.product === 'string' ? r.product : '';
+      var siteOnly = w === 'site', prodOnly = w === 'product' || /^p\d+$/.test(w);
+      if (scope === 'home') { if (prodOnly) return; }
+      else { if (siteOnly) return; if (pid !== scope && w !== scope) return; }
+      var it = pid && Pricing.item(pid) ? Pricing.item(pid) : null, d = r.date ? new Date(r.date) : null;
+      out.push({ name: r.name.trim(), city: typeof r.city === 'string' ? r.city.trim() : '', rating: rating, text: r.text.trim(),
+        pid: it ? pid : '', product: it ? it.ref.name : '', verified: r.verified === true,
+        photos: (Array.isArray(r.photos) ? r.photos : []).filter(function (u) { return typeof u === 'string' && PHOTO_OK.test(u); }).slice(0, 3),
+        when: d && !isNaN(d) ? d.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' }) : '' });
+    });
+    return out;
+  }
+  function avgOf(list) { return list.reduce(function (a, r) { return a + r.rating; }, 0) / (list.length || 1); }
+  function photosHTML(urls) {
+    if (!urls.length) return '';
+    return '<div class="rev-ph">' + urls.map(function (u) {
+      return '<button type="button" class="ph" data-lb="' + esc(u) + '" aria-label="View customer photo"><img src="' + esc(u) + '" alt="Customer photo" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="68" height="68"></button>';
+    }).join('') + '</div>';
+  }
+  function reviewCardHTML(r) {
+    return '<figure class="rev" data-t="review">' + starsHTML(r.rating) + '<blockquote>' + esc(r.text) + '</blockquote>' + photosHTML(r.photos) +
+      '<figcaption><b>' + esc(r.name) + '</b>' + (r.city ? ', ' + esc(r.city) : '') +
+      (r.verified ? '<span class="vp">Verified buyer</span>' : '') +
+      (r.product || r.when ? '<small>' + esc([r.product, r.when].filter(Boolean).join(' · ')) + '</small>' : '') + '</figcaption></figure>';
+  }
+  /* the small rating under each product on the shop grid */
+  function paintCardRatings() {
+    Array.prototype.forEach.call(document.querySelectorAll('[data-rate-for]'), function (el) {
+      var id = el.getAttribute('data-rate-for'), l = cleanReviews(id);
+      el.innerHTML = l.length ? '<button type="button" data-open="' + esc(id) + '" data-t="card-rating" aria-label="' + (Math.round(avgOf(l) * 10) / 10) + ' out of 5 from ' + l.length + ' reviews. See reviews">' + starsHTML(avgOf(l)) + '<span>' + (Math.round(avgOf(l) * 10) / 10).toFixed(1) + ' (' + l.length + ')</span></button>' : '';
+    });
+  }
+  /* photo viewer */
+  function openLightbox(url) {
+    var lb = document.getElementById('lb');
+    if (!lb) {
+      lb = document.createElement('div'); lb.id = 'lb'; lb.className = 'lb'; lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-modal', 'true'); lb.setAttribute('aria-label', 'Customer photo');
+      lb.innerHTML = '<button type="button" class="lb-x" aria-label="Close photo">×</button><img alt="Customer photo" referrerpolicy="no-referrer">';
+      lb.addEventListener('click', function () { lb.classList.remove('on'); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') lb.classList.remove('on'); });
+      document.body.appendChild(lb);
+    }
+    lb.querySelector('img').src = String(url).replace('sz=w1000', 'sz=w1600');
+    lb.classList.add('on');
+    lb.querySelector('.lb-x').focus();
+  }
+  document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-lb]'); if (b) { e.preventDefault(); openLightbox(b.getAttribute('data-lb')); } });
+  /* "Write a review" from a product window: go to the form with that product chosen */
+  function writeReviewFor(pid) {
+    var sel = $('#revProd'); if (sel && pid) sel.value = pid;
+    var f = $('#revFormWrap');
+    try { f.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { location.hash = '#revForm'; }
+    var n = $('#revName'); if (n) window.setTimeout(function () { try { n.focus({ preventScroll: true }); } catch (e) { /* ignore */ } }, 600);
+  }
+  /* shrink a photo on the phone before it is sent, so it uploads fast on mobile data */
+  function shrinkPhoto(file) {
+    return new Promise(function (resolve) {
+      var fr = new FileReader();
+      fr.onerror = function () { resolve(null); };
+      fr.onload = function () {
+        var im = new Image();
+        im.onerror = function () { resolve(null); };
+        im.onload = function () {
+          var k = Math.min(1, 1100 / Math.max(im.width, im.height)), c = document.createElement('canvas');
+          c.width = Math.max(1, Math.round(im.width * k)); c.height = Math.max(1, Math.round(im.height * k));
+          var g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(im, 0, 0, c.width, c.height);
+          var q = 0.78, d = c.toDataURL('image/jpeg', q);
+          while (d.length > 880000 && q > 0.4) { q -= 0.1; d = c.toDataURL('image/jpeg', q); }
+          resolve(d.length <= 880000 ? d : null);
+        };
+        im.src = fr.result;
+      };
+      fr.readAsDataURL(file);
     });
   }
   function renderReviews(skipForm) {
-    var list = cleanReviews('home'), grid = $('#revGrid'), score = $('#revScore');
+    var all = cleanReviews('home'), grid = $('#revGrid'), score = $('#revScore');
+    /* filter by product */
+    var bar = $('#revFilters');
+    if (!bar) {
+      bar = document.createElement('div'); bar.id = 'revFilters'; bar.className = 'rev-filters'; bar.setAttribute('role', 'group'); bar.setAttribute('aria-label', 'Show reviews for');
+      grid.parentNode.insertBefore(bar, grid);
+      bar.addEventListener('click', function (e) { var c = e.target.closest('[data-f]'); if (!c) return; revFilter = c.getAttribute('data-f'); renderReviews(true); grid.scrollLeft = 0; });
+    }
+    var counts = {}; all.forEach(function (r) { if (r.pid) counts[r.pid] = (counts[r.pid] || 0) + 1; });
+    var pids = PRODUCTS.map(function (p) { return p.id; }).filter(function (id) { return counts[id]; });
+    if (revFilter && !counts[revFilter]) revFilter = '';
+    bar.hidden = pids.length < 2;
+    bar.innerHTML = pids.length < 2 ? '' : '<button class="chip" type="button" data-f="" aria-pressed="' + (!revFilter) + '">All<i>' + all.length + '</i></button>' +
+      pids.map(function (id) { return '<button class="chip" type="button" data-f="' + id + '" aria-pressed="' + (revFilter === id) + '">' + esc(productById[id].name) + '<i>' + counts[id] + '</i></button>'; }).join('');
+    var list = revFilter ? all.filter(function (r) { return r.pid === revFilter; }) : all;
     if (list.length) {
-      var avg = list.reduce(function (a, r) { return a + r.rating; }, 0) / list.length;
+      var avg = avgOf(list);
       score.hidden = false;
-      score.innerHTML = '<b class="num">' + (Math.round(avg * 10) / 10).toFixed(1) + '</b>' + starsHTML(avg) + '<span>' + list.length + (list.length === 1 ? ' review' : ' reviews') + '</span>';
-      grid.innerHTML = list.map(function (r) {
-        return '<figure class="rev" data-t="review">' + starsHTML(r.rating) + '<blockquote>' + esc(r.text) + '</blockquote>' +
-          '<figcaption><b>' + esc(r.name) + '</b>' + (r.city ? ', ' + esc(r.city) : '') +
-          (r.verified ? '<span class="vp">Verified buyer</span>' : '') +
-          (r.product || r.when ? '<small>' + esc([r.product, r.when].filter(Boolean).join(' · ')) + '</small>' : '') + '</figcaption></figure>';
-      }).join('');
+      score.innerHTML = '<b class="num">' + (Math.round(avg * 10) / 10).toFixed(1) + '</b>' + starsHTML(avg) + '<span>' + list.length + (list.length === 1 ? ' review' : ' reviews') + (revFilter ? ' · ' + esc(productById[revFilter].name) : '') + '</span>';
+      grid.innerHTML = list.map(reviewCardHTML).join('');
     } else {
       score.hidden = true;
       grid.innerHTML = '';
     }
     /* empty slots: placeholders, not reviews. They never count towards the score. Real reviews replace them. */
-    for (var k = list.length; k < 3; k++) {
+    for (var k = list.length; k < 3 && !revFilter; k++) {
       grid.insertAdjacentHTML('beforeend', '<div class="rev rev-slot" data-t="review-slot"><span class="stars" aria-hidden="true">' + [1, 2, 3, 4, 5].map(function () { return '<span class="st">' + STAR + '</span>'; }).join('') + '</span>' +
         '<p class="slot-q">Your review could be here.</p><p class="slot-s">We only show real words from real customers.</p><a class="link" href="#revForm" data-t="slot-write">Write a review</a></div>');
     }
@@ -3689,26 +3828,65 @@ function createPricing(STORE, PRODUCTS, BUNDLES, REFERRAL_CODES) {
       Array.prototype.forEach.call(dots.children, function (d, k) { d.classList.toggle('on', k === i); });
     }
     grid.onscroll = function () { window.requestAnimationFrame(syncDots); };
+    paintCardRatings();
+    var v2 = document.querySelectorAll('.v2-only');
+    Array.prototype.forEach.call(v2, function (el) { el.hidden = API_V < 2; });
     if (skipForm === true) return;
     var opts = PRODUCTS.map(function (p) { return '<option value="' + esc(p.id) + '">' + esc(p.name) + '</option>'; }).join('');
-    var stars = '';
-    for (var i = 5; i >= 1; i--) stars += '<input type="radio" name="rating" id="rate' + i + '" value="' + i + '"><label for="rate' + i + '" title="' + i + ' star' + (i > 1 ? 's' : '') + '">' + STAR + '<span class="sr">' + i + ' star' + (i > 1 ? 's' : '') + '</span></label>';
+    var picker = '';
+    for (var i = 1; i <= 5; i++) {
+      picker += '<span class="rs" data-i="' + i + '">' + STAR + '<span class="hf">' + STAR + '</span>' +
+        '<input type="radio" name="rating" id="rt' + (i * 2 - 1) + '" value="' + (i - 0.5) + '"><label class="l" for="rt' + (i * 2 - 1) + '" title="' + (i - 0.5) + ' stars"><span class="sr">' + (i - 0.5) + ' stars</span></label>' +
+        '<input type="radio" name="rating" id="rt' + (i * 2) + '" value="' + i + '"><label class="r" for="rt' + (i * 2) + '" title="' + i + ' star' + (i > 1 ? 's' : '') + '"><span class="sr">' + i + ' star' + (i > 1 ? 's' : '') + '</span></label></span>';
+    }
     $('#revFormWrap').innerHTML = '<form class="rev-form" id="revForm" novalidate data-t="review-form">' +
-      '<h3>Write a review</h3><p class="fine" style="margin-top:6px">Takes a minute. We read every one and publish it after checking.</p>' +
-      '<fieldset class="rev-rate"><legend class="flabel">Your rating</legend><div class="rate-row">' + stars + '</div></fieldset>' +
+      '<h3>Write a review</h3><p class="fine" style="margin-top:6px">Takes a minute. Tap a star to rate. Tap the left half of a star for a half star (like 3.5).</p>' +
+      '<fieldset class="rev-rate"><legend class="flabel">Your rating</legend><div class="rate-pick" id="ratePick">' + picker + '<span class="rate-val" id="rateVal" aria-live="polite">Tap a star</span></div></fieldset>' +
       '<div class="rev-two"><div><label class="flabel" for="revName">First name</label><input class="input" id="revName" name="name" autocomplete="given-name" maxlength="40"></div>' +
       '<div><label class="flabel" for="revCity">City <span class="opt">(optional)</span></label><input class="input" id="revCity" name="city" autocomplete="address-level2" maxlength="40"></div></div>' +
       '<label class="flabel" for="revProd">Product</label><select class="input" id="revProd" name="product"><option value="">Choose a product</option>' + opts + '</select>' +
       '<label class="flabel" for="revText">Your review</label><textarea class="input" id="revText" name="text" rows="4" maxlength="800" placeholder="How long have you used it? What changed for you?"></textarea>' +
+      '<div class="v2-only" id="revPhotoBox" hidden><label class="flabel">Photos <span class="opt">(optional, up to 3)</span></label>' +
+      '<div class="ph-row" id="phRow"><button type="button" class="ph-add" id="phAdd">' + I.plus + ' Add photos</button></div>' +
+      '<input type="file" id="phFile" accept="image/*" multiple hidden>' +
+      '<p class="fine" style="margin-top:8px">Photos of the product or your own results. They appear on the page after we have checked them.</p></div>' +
       '<input type="text" name="botcheck" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">' +
-      '<label class="rev-ok"><input type="checkbox" id="revOk"><span>You may show my first name and city with my review.</span></label>' +
+      '<label class="rev-ok"><input type="checkbox" id="revOk"><span>You may show my first name, city and photos with my review.</span></label>' +
       '<p class="err" id="revErr" role="alert"></p>' +
       '<button class="btn btn-primary" type="submit" data-t="review-send">Send my review</button></form>';
-    var form = $('#revForm'), err = $('#revErr');
+    var form = $('#revForm'), err = $('#revErr'), photos = [];
+    Array.prototype.forEach.call(document.querySelectorAll('.v2-only'), function (el) { el.hidden = API_V < 2; });
+    function paintRating() {
+      var c = form.querySelector('input[name=rating]:checked'), v = c ? Number(c.value) : 0;
+      Array.prototype.forEach.call(form.querySelectorAll('.rs'), function (el) {
+        var i = Number(el.getAttribute('data-i'));
+        el.classList.toggle('on', v >= i); el.classList.toggle('half', v === i - 0.5);
+      });
+      $('#rateVal').textContent = v ? v + ' out of 5' : 'Tap a star';
+    }
+    form.addEventListener('change', function (e) { if (e.target.name === 'rating') paintRating(); });
+    function paintPhotos() {
+      var row = $('#phRow');
+      row.innerHTML = photos.map(function (p, i) { return '<div class="ph-thumb"><img src="' + p + '" alt="Your photo ' + (i + 1) + '"><button type="button" data-rm="' + i + '" aria-label="Remove photo ' + (i + 1) + '">×</button></div>'; }).join('') +
+        (photos.length < 3 ? '<button type="button" class="ph-add" id="phAdd">' + I.plus + ' Add photos</button>' : '');
+    }
+    $('#revPhotoBox').addEventListener('click', function (e) {
+      if (e.target.closest('#phAdd')) { $('#phFile').click(); return; }
+      var rm = e.target.closest('[data-rm]'); if (rm) { photos.splice(Number(rm.getAttribute('data-rm')), 1); paintPhotos(); }
+    });
+    $('#phFile').addEventListener('change', function () {
+      var files = Array.prototype.slice.call(this.files || [], 0, 3 - photos.length), input = this;
+      err.textContent = '';
+      Promise.all(files.map(shrinkPhoto)).then(function (done) {
+        var bad = 0; done.forEach(function (d) { if (d && photos.length < 3) photos.push(d); else if (!d) bad++; });
+        if (bad) err.textContent = 'One photo could not be used. Please try a different one.';
+        input.value = ''; paintPhotos();
+      });
+    });
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var v = function (n) { return (form.elements[n].value || '').trim(); };
-      var rating = (form.querySelector('input[name=rating]:checked') || {}).value;
+      var rating = Number((form.querySelector('input[name=rating]:checked') || {}).value || 0);
       var msg = '';
       if (!rating) msg = 'Please choose a star rating.';
       else if (!v('name')) msg = 'Please add your first name.';
@@ -3719,24 +3897,26 @@ function createPricing(STORE, PRODUCTS, BUNDLES, REFERRAL_CODES) {
       else if (session.get('nova.rev.v1', '')) msg = 'Thank you. You have already sent a review in this visit.';
       err.textContent = msg;
       if (msg) { announce(msg); return; }
-      var btn = $('[data-t=review-send]', form); btn.disabled = true; btn.textContent = 'Sending…';
-      var prod = Pricing.item(v('product'));
+      var btn = $('[data-t=review-send]', form); btn.disabled = true; btn.textContent = photos.length ? 'Sending your photos…' : 'Sending…';
+      var prod = Pricing.item(v('product')), sendRating = API_V >= 2 ? rating : Math.max(1, Math.floor(rating)), sendPhotos = API_V >= 2 ? photos : [];
       var apiResult = { ok: false, status: '' };
       var apiCall = !STORE.reviewsApi ? Promise.resolve(apiResult) : window.fetch(STORE.reviewsApi, {
         method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({ name: v('name'), city: v('city'), rating: Number(rating), product: v('product'), text: v('text'), permission: true, hp: form.elements.botcheck.value })
-      }).then(function (r) { return r.json(); }).then(function (b) { apiResult = { ok: !!(b && b.ok), status: b && b.status || '', review: b && b.review }; return apiResult; }, function () { return apiResult; });
+        body: JSON.stringify({ name: v('name'), city: v('city'), rating: sendRating, product: v('product'), text: v('text'), photos: sendPhotos, permission: true, hp: form.elements.botcheck.value })
+      }).then(function (r) { return r.json(); }).then(function (b) { apiResult = { ok: !!(b && b.ok), status: b && b.status || '', review: b && b.review, photos: b && b.photos || 0 }; return apiResult; }, function () { return apiResult; });
       window.fetch('https://api.web3forms.com/submit', {
         method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({ access_key: STORE.web3formsKey, subject: (isLive() ? '' : '[TEST] ') + 'New review (' + rating + '/5) — ' + STORE.name, from_name: v('name'),
-          rating: rating + ' / 5', product: prod ? prod.ref.name : v('product'), review: v('text'), customer_name: v('name'), customer_city: v('city') || '—', permission_to_show: 'Yes' })
+          rating: rating + ' / 5', product: prod ? prod.ref.name : v('product'), review: v('text'), customer_name: v('name'), customer_city: v('city') || '—', photos: sendPhotos.length + ' (saved in your Google Drive, see the Sheet)', permission_to_show: 'Yes' })
       }).then(function (res) { return res.json().then(function (b) { return !!(res.ok && b && b.success === true); }, function () { return false; }); }, function () { return false; })
         .then(function (mailOk) { return apiCall.then(function (a) { return mailOk || a.ok; }); })
         .then(function (ok) {
-          if (ok && apiResult.ok && apiResult.status === 'approved' && apiResult.review) { LIVE_REVIEWS.unshift(apiResult.review); renderReviews(true); }
+          if (ok && apiResult.ok && apiResult.status === 'approved' && apiResult.review) { apiResult.review.photos = []; LIVE_REVIEWS.unshift(apiResult.review); renderReviews(true); }
           if (!ok) { btn.disabled = false; btn.textContent = 'Send my review'; err.textContent = 'Could not send just now. Please try again, or send it to us on WhatsApp.'; return; }
           session.set('nova.rev.v1', '1');
-          $('#revFormWrap').innerHTML = '<div class="rev-thanks" data-t="review-thanks" tabindex="-1"><div class="done-icon">' + I.check + '</div><h3>Thank you, ' + esc(first(v('name'))) + '.</h3><p>' + (apiResult.ok && apiResult.status === 'approved' ? 'Your review is now on this page.' : 'We read every review. Yours will appear here once we have checked it.') + '</p></div>';
+          var live = apiResult.ok && apiResult.status === 'approved';
+          $('#revFormWrap').innerHTML = '<div class="rev-thanks" data-t="review-thanks" tabindex="-1"><div class="done-icon">' + I.check + '</div><h3>Thank you, ' + esc(first(v('name'))) + '.</h3><p>' +
+            (live ? 'Your review is now on this page.' : 'We read every review. Yours will appear here once we have checked it.') + (sendPhotos.length ? ' Your photo' + (sendPhotos.length > 1 ? 's' : '') + ' will appear after we have checked ' + (sendPhotos.length > 1 ? 'them' : 'it') + '.' : '') + '</p></div>';
           var t = $('[data-t=review-thanks]'); if (t) t.focus();
           announce('Thank you. Your review was sent.');
         });
@@ -3764,8 +3944,13 @@ function createPricing(STORE, PRODUCTS, BUNDLES, REFERRAL_CODES) {
   }
   function loadLiveReviews() {
     if (!STORE.reviewsApi) return;
-    window.fetch(STORE.reviewsApi + (STORE.reviewsApi.indexOf('?') > -1 ? '&' : '?') + 'action=list').then(function (r) { return r.json(); }).then(function (a) {
-      if (Array.isArray(a)) { LIVE_REVIEWS = a.slice(0, 100); renderReviews(true); if (overlay.cur === 'product' && state.sheet) renderSheet(); }
+    window.fetch(STORE.reviewsApi + (STORE.reviewsApi.indexOf('?') > -1 ? '&' : '?') + 'action=list&v=2').then(function (r) { return r.json(); }).then(function (a) {
+      var list = Array.isArray(a) ? a : (a && Array.isArray(a.reviews) ? a.reviews : null);
+      if (!list) return;
+      API_V = a && a.v >= 2 ? a.v : 1;                   /* the photo and half-star features switch on with the new script */
+      LIVE_REVIEWS = list.slice(0, 200);
+      renderReviews(true);
+      if (overlay.cur === 'product' && state.sheet) renderSheet();
     }).catch(function () {});
   }
   function renderFaq() {
