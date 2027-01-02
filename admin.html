@@ -567,7 +567,7 @@ var PRODUCT_NAMES = { p1: 'Brightening Face Wash', p2: 'Anti-Acne Serum', p5: 'V
   function drawDash() {
     var real = orders.filter(function (o) { return !o.is_test; });
     var h = new Date().getHours();
-    $('#greet').textContent = (h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening') + ', Zeeshan Rasheed';
+    $('#greet').textContent = (h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening') + ', Zeeshan';
     $('#dsub').textContent = new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
     var held = reviews ? reviews.filter(function (r) { return r.status === 'held'; }) : null;
     var pend = real.filter(function (o) { return o.status === 'pending'; });
